@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LabShaker 予約管理</title>
+  <title>実験機器 予約管理（Shaker / HPLC）</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +78,7 @@
         overflow: auto;
       }
     }
-    
+
     /* タイムラインスクロールバーを控えめに見やすく */
     .timeline-scroll::-webkit-scrollbar {
       height: 10px;
@@ -99,15 +99,15 @@
 
     /* タイムライン左固定列のレスポンシブ幅 */
     .tl-left-col {
-      width: 132px;
-      min-width: 132px;
-      max-width: 132px;
+      width: 142px;
+      min-width: 142px;
+      max-width: 142px;
     }
     @media (min-width: 640px) {
       .tl-left-col {
-        width: 204px;
-        min-width: 204px;
-        max-width: 204px;
+        width: 232px;
+        min-width: 232px;
+        max-width: 232px;
       }
     }
 
@@ -323,9 +323,9 @@
       display: none !important;
     }
     body.is-mobile-view .tl-left-col {
-      width: 102px;
-      min-width: 102px;
-      max-width: 102px;
+      width: 118px;
+      min-width: 118px;
+      max-width: 118px;
     }
     body.is-mobile-view #appFooter {
       display: none;
@@ -356,25 +356,45 @@
   <!-- ==================== ヘッダー ==================== -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shrink-0">
     <div class="w-full px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
-      <!-- ロゴ・タイトル・現在時刻・同期ステータス -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <!-- シェイカーアイコンSVG -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 3h6"/>
-            <path d="M10 3v5l-4.5 8.5A2 2 0 0 0 7.3 19h9.4a2 2 0 0 0 1.8-2.5L14 8V3"/>
-            <path d="M7.5 15h9"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">LabShaker 予約管理</h1>
-          <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-500">
-            <span id="headerClock" class="font-mono font-medium">--/-- (--) --:--</span>
-            <span id="syncStatusBadge" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-medium border border-amber-200 leading-none shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-              <span>接続中</span>
-            </span>
+      <!-- ロゴ・タイトル・現在時刻・同期ステータス ＋ PC用機器タブ -->
+      <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="headerBrandIconWrap" class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm transition-colors">
+            <!-- シェイカーアイコンSVG -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6"/>
+              <path d="M10 3v5l-4.5 8.5A2 2 0 0 0 7.3 19h9.4a2 2 0 0 0 1.8-2.5L14 8V3"/>
+              <path d="M7.5 15h9"/>
+            </svg>
           </div>
+          <div class="min-w-0">
+            <h1 id="headerAppTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">実験機器 予約管理</h1>
+            <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-500">
+              <span id="headerClock" class="font-mono font-medium">--/-- (--) --:--</span>
+              <span id="syncStatusBadge" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-medium border border-amber-200 leading-none shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                <span>接続中</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PC/タブレット用 Shaker / HPLC タブ切替 -->
+        <div class="hidden md:inline-flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0" role="tablist" aria-label="機器カテゴリ切替">
+          <button type="button" role="tab" data-category-tab="shaker" class="category-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6"/><path d="M10 3v5l-4.5 8.5A2 2 0 0 0 7.3 19h9.4a2 2 0 0 0 1.8-2.5L14 8V3"/><path d="M7.5 15h9"/>
+            </svg>
+            <span>Shaker</span>
+            <span data-cat-count="shaker" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none bg-white/80 text-slate-700">-</span>
+          </button>
+          <button type="button" role="tab" data-category-tab="hplc" class="category-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 19h18"/><path d="M5 19c1.5-2 2.5-11 4-11s2 9 3.5 9 2-6 3.5-6 2 8 3.5 8"/>
+            </svg>
+            <span>HPLC</span>
+            <span data-cat-count="hplc" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none bg-white/80 text-slate-700">-</span>
+          </button>
         </div>
       </div>
 
@@ -438,6 +458,24 @@
         </button>
       </div>
     </div>
+
+    <!-- スマホ・小画面用 Shaker / HPLC タブ切替バー -->
+    <div class="md:hidden px-3 pb-2 flex items-center gap-1.5" role="tablist" aria-label="機器カテゴリ切替（モバイル）">
+      <button type="button" role="tab" data-category-tab="shaker" class="category-tab-btn flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6"/><path d="M10 3v5l-4.5 8.5A2 2 0 0 0 7.3 19h9.4a2 2 0 0 0 1.8-2.5L14 8V3"/><path d="M7.5 15h9"/>
+        </svg>
+        <span>Shaker</span>
+        <span data-cat-count="shaker" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none bg-white/80 text-slate-700">-</span>
+      </button>
+      <button type="button" role="tab" data-category-tab="hplc" class="category-tab-btn flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 19h18"/><path d="M5 19c1.5-2 2.5-11 4-11s2 9 3.5 9 2-6 3.5-6 2 8 3.5 8"/>
+        </svg>
+        <span>HPLC</span>
+        <span data-cat-count="hplc" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none bg-white/80 text-slate-700">-</span>
+      </button>
+    </div>
   </header>
 
   <!-- ==================== メインコンテンツ ==================== -->
@@ -480,31 +518,26 @@
     <section id="timelineSection" aria-labelledby="timelineSectionTitle" class="app-timeline-section bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
       <!-- タイムライン操作ツールバー -->
       <div class="shrink-0 px-3 py-2 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
-        <!-- 左：タイトルと日付ナビ・表示日数（7日/14日のみ） -->
+        <!-- 左：タイトルと日付ナビ（連続無限スクロール） -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <h2 id="timelineSectionTitle" class="text-xs sm:text-sm font-bold text-slate-800 mr-1">タイムライン</h2>
 
           <div class="inline-flex items-center rounded-lg border border-slate-200 bg-white overflow-hidden">
-            <button id="btnPrevRange" type="button" class="px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 border-r border-slate-200 cursor-pointer" title="前の期間へ">＜</button>
+            <button id="btnPrevRange" type="button" class="px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 border-r border-slate-200 cursor-pointer" title="前へスクロール">＜</button>
             <button id="btnScrollNow" type="button" class="px-2.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50 border-r border-slate-200 cursor-pointer">今へ</button>
-            <button id="btnNextRange" type="button" class="px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer" title="次の期間へ">＞</button>
+            <button id="btnNextRange" type="button" class="px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer" title="先へスクロール">＞</button>
           </div>
 
-          <div class="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5" role="group" aria-label="表示日数">
-            <button type="button" data-range-days="7" class="range-days-btn px-2 py-1 rounded text-xs font-semibold transition cursor-pointer">7日</button>
-            <button type="button" data-range-days="14" class="range-days-btn px-2 py-1 rounded text-xs font-semibold transition cursor-pointer">14日</button>
-          </div>
-
-          <span id="timelineRangeLabel" class="text-[11px] font-medium text-slate-500 hidden md:inline"></span>
+          <span id="timelineRangeLabel" class="text-[11px] font-medium text-slate-500 hidden sm:inline"></span>
         </div>
 
-        <!-- 右：横幅ズーム・機器の帯の太さクイック切替 -->
+        <!-- 右：横幅ズーム（0%＝約2週間先まで表示）・機器の帯の太さクイック切替 -->
         <div class="flex flex-wrap items-center gap-2">
           <!-- 横幅ズーム -->
-          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1">
+          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1" title="0%で約2週間先まで一望できます">
             <span class="text-[11px] text-slate-500 font-medium hidden sm:inline">横幅</span>
-            <button id="btnZoomOut" type="button" class="w-6 h-6 rounded hover:bg-slate-100 text-slate-700 font-bold text-sm leading-none flex items-center justify-center cursor-pointer" title="縮小">－</button>
-            <input id="zoomSlider" type="range" min="50" max="300" step="10" value="100" class="compact-range w-16 sm:w-20 cursor-pointer" aria-label="タイムライン横幅ズーム">
+            <button id="btnZoomOut" type="button" class="w-6 h-6 rounded hover:bg-slate-100 text-slate-700 font-bold text-sm leading-none flex items-center justify-center cursor-pointer" title="縮小（0%で2週間表示）">－</button>
+            <input id="zoomSlider" type="range" min="0" max="200" step="10" value="100" class="compact-range w-16 sm:w-24 cursor-pointer" aria-label="タイムライン横幅ズーム">
             <button id="btnZoomIn" type="button" class="w-6 h-6 rounded hover:bg-slate-100 text-slate-700 font-bold text-sm leading-none flex items-center justify-center cursor-pointer" title="拡大">＋</button>
             <span id="zoomLabel" class="text-[11px] font-mono text-slate-700 w-9 text-right">100%</span>
             <button id="btnZoomReset" type="button" class="text-[10px] text-blue-600 hover:underline ml-0.5 cursor-pointer" title="100%に戻す">戻す</button>
@@ -646,9 +679,17 @@
         </div>
 
         <!-- 使用機器 -->
-        <div class="space-y-1">
+        <div class="space-y-1.5">
           <label for="resMachine" class="block text-xs font-semibold text-slate-700">使用機器 <span class="text-red-500">*</span></label>
           <select id="resMachine" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></select>
+          <!-- HPLC選択時：機械ごとの溶媒の種類・測定対象を表示 -->
+          <div id="resHplcMachineSpecBox" class="hidden rounded-lg border border-teal-200 bg-teal-50/75 px-3 py-2 text-xs text-teal-950 space-y-1">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+              <span><strong class="text-teal-800">溶媒の種類:</strong> <span id="resHplcSpecSolvent" class="font-medium"></span></span>
+              <span><strong class="text-teal-800">測定対象:</strong> <span id="resHplcSpecTarget" class="font-medium"></span></span>
+            </div>
+            <div id="resHplcSpecMemo" class="hidden text-[11px] text-teal-700"></div>
+          </div>
         </div>
 
         <!-- 使用者名（候補チップなし） -->
@@ -657,10 +698,10 @@
           <input id="resUserName" type="text" required placeholder="例：佐藤" autocomplete="name" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
         </div>
 
-        <!-- 実験条件（温度℃固定・回転数rpm/spm選択・±ボタン対応） -->
+        <!-- 条件入力（Shaker: 温度・回転数 ／ HPLC: 計測時間・サンプル数） -->
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <label class="block text-xs font-semibold text-slate-700">実験条件（温度・回転数）</label>
+            <label id="resConditionSectionLabel" class="block text-xs font-semibold text-slate-700">実験条件（温度・回転数）</label>
             <div class="flex items-center gap-2">
               <span id="resConditionPreview" class="text-[11px] font-mono text-slate-500"></span>
               <button id="btnClearCondition" type="button" class="text-[11px] text-slate-400 hover:text-red-600 cursor-pointer">クリア</button>
@@ -669,7 +710,8 @@
           <input id="resCondition" type="hidden" value="">
           <input id="resConditionExtra" type="hidden" value="">
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <!-- Shaker用：温度・回転数 -->
+          <div id="shakerConditionFields" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <!-- 温度（℃固定） -->
             <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-2 space-y-1">
               <span class="block text-[11px] font-semibold text-slate-600">温度</span>
@@ -699,6 +741,52 @@
                   <span id="resSpeedUnitSuffix" class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-500">rpm</span>
                 </div>
                 <button id="btnSpeedPlus" type="button" class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-base leading-none flex items-center justify-center shrink-0 cursor-pointer select-none" aria-label="回転数を上げる">＋</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- HPLC用：計測時間・サンプル数 -->
+          <div id="hplcConditionFields" class="hidden space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <!-- 計測時間（分 / 時間 選択） -->
+              <div class="rounded-lg border border-teal-200 bg-teal-50/40 p-2 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-semibold text-slate-700">計測時間</span>
+                  <div class="inline-flex rounded-md border border-slate-300 bg-white p-0.5" role="group" aria-label="計測時間単位">
+                    <button type="button" data-measure-unit="分" class="measure-unit-btn px-2 py-0.5 rounded text-[10px] font-bold transition cursor-pointer">分</button>
+                    <button type="button" data-measure-unit="時間" class="measure-unit-btn px-2 py-0.5 rounded text-[10px] font-bold transition cursor-pointer">時間</button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button id="btnMeasureTimeMinus" type="button" class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-base leading-none flex items-center justify-center shrink-0 cursor-pointer select-none" aria-label="計測時間を減らす">−</button>
+                  <div class="relative flex-1 min-w-0">
+                    <input id="resMeasureTimeInput" type="number" step="any" min="0" inputmode="decimal" placeholder="15" class="w-full h-8 rounded-lg border border-slate-300 bg-white pl-2 pr-9 text-sm font-mono text-right focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                    <span id="resMeasureUnitSuffix" class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-500">分</span>
+                  </div>
+                  <button id="btnMeasureTimePlus" type="button" class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-base leading-none flex items-center justify-center shrink-0 cursor-pointer select-none" aria-label="計測時間を増やす">＋</button>
+                </div>
+              </div>
+
+              <!-- サンプル数 -->
+              <div class="rounded-lg border border-teal-200 bg-teal-50/40 p-2 space-y-1">
+                <span class="block text-[11px] font-semibold text-slate-700">サンプル数</span>
+                <div class="flex items-center gap-1">
+                  <button id="btnSampleCountMinus" type="button" class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-base leading-none flex items-center justify-center shrink-0 cursor-pointer select-none" aria-label="サンプル数を減らす">−</button>
+                  <div class="relative flex-1 min-w-0">
+                    <input id="resSampleCountInput" type="number" step="1" min="0" inputmode="numeric" placeholder="10" class="w-full h-8 rounded-lg border border-slate-300 bg-white pl-2 pr-14 text-sm font-mono text-right focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                    <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-500">サンプル</span>
+                  </div>
+                  <button id="btnSampleCountPlus" type="button" class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-base leading-none flex items-center justify-center shrink-0 cursor-pointer select-none" aria-label="サンプル数を増やす">＋</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 計測時間×サンプル数の合計時間クイック反映バー -->
+            <div id="hplcDurationCalcBar" class="hidden rounded-lg border border-teal-200 bg-teal-50/80 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-teal-900">
+              <span id="hplcDurationCalcText" class="font-medium"></span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnApplyHplcTotalTime" type="button" class="px-2 py-0.5 rounded bg-teal-600 hover:bg-teal-700 text-white font-semibold cursor-pointer">終了日時に反映</button>
+                <button id="btnApplyHplcTotalPlusWash" type="button" class="px-2 py-0.5 rounded border border-teal-300 bg-white hover:bg-teal-100 text-teal-800 font-semibold cursor-pointer">+洗浄30分込みで反映</button>
               </div>
             </div>
           </div>
@@ -740,7 +828,9 @@
           <label for="resEndDateTime" class="block text-xs font-semibold text-slate-700">終了日時 <span class="text-red-500">*</span></label>
           <input id="resEndDateTime" type="datetime-local" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
           <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-quick-hours="0.5" class="quick-duration-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-[11px] font-semibold text-slate-700 transition cursor-pointer">+30分</button>
             <button type="button" data-quick-hours="1" class="quick-duration-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-[11px] font-semibold text-slate-700 transition cursor-pointer">+1時間</button>
+            <button type="button" data-quick-hours="2" class="quick-duration-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-[11px] font-semibold text-slate-700 transition cursor-pointer">+2時間</button>
             <button type="button" data-quick-hours="3" class="quick-duration-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-[11px] font-semibold text-slate-700 transition cursor-pointer">+3時間</button>
             <button type="button" data-quick-hours="6" class="quick-duration-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-[11px] font-semibold text-slate-700 transition cursor-pointer">+6時間</button>
             <button type="button" data-quick-hours="12" class="quick-duration-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-[11px] font-semibold text-slate-700 transition cursor-pointer">+12時間</button>
@@ -786,9 +876,19 @@
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 space-y-5">
+        <!-- 機器カテゴリ切替タブ（モーダル内） -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="管理する機器種別">
+            <button type="button" data-machine-modal-cat="shaker" class="machine-modal-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">Shaker（シェイカー）</button>
+            <button type="button" data-machine-modal-cat="hplc" class="machine-modal-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">HPLC</button>
+          </div>
+          <span class="text-[11px] text-slate-500">種別ごとに機器を登録・編集できます</span>
+        </div>
+
         <!-- 登録・編集フォーム -->
         <form id="machineForm" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
           <input type="hidden" id="editMachineId" value="">
+          <input type="hidden" id="machineCategoryInput" value="shaker">
           <div class="flex items-center justify-between">
             <h4 id="machineFormTitle" class="text-xs sm:text-sm font-bold text-slate-800">新しい機器を追加</h4>
             <button id="btnResetMachineForm" type="button" class="hidden text-xs text-blue-600 hover:underline cursor-pointer">新規追加に戻る</button>
@@ -806,14 +906,27 @@
               <p class="text-[10px] text-slate-500 leading-tight">自動で400px以下・軽量JPEGへリサイズして共有保存します</p>
             </div>
 
-            <!-- 機器名・メモ -->
+            <!-- 機器名・HPLC専用項目（溶媒・測定対象）・メモ -->
             <div class="sm:col-span-2 space-y-2.5">
               <div class="space-y-1">
                 <label for="machineNameInput" class="block text-xs font-semibold text-slate-700">機器名 <span class="text-red-500">*</span></label>
                 <input id="machineNameInput" type="text" required placeholder="例：シェイカー D（恒温振盪培養器）" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
+
+              <!-- HPLC専用：溶媒の種類・何を測る用か -->
+              <div id="hplcMachineFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 rounded-lg border border-teal-200 bg-teal-50/60">
+                <div class="space-y-1">
+                  <label for="machineSolventInput" class="block text-xs font-semibold text-teal-900">溶媒の種類（移動相） <span class="text-red-500">*</span></label>
+                  <input id="machineSolventInput" type="text" placeholder="例：水 / アセトニトリル (0.1% ギ酸)" class="w-full rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                </div>
+                <div class="space-y-1">
+                  <label for="machineTargetInput" class="block text-xs font-semibold text-teal-900">測定対象（何を測る用か） <span class="text-red-500">*</span></label>
+                  <input id="machineTargetInput" type="text" placeholder="例：有機酸・糖類分析用" class="w-full rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                </div>
+              </div>
+
               <div class="space-y-1">
-                <label for="machineMemoInput" class="block text-xs font-semibold text-slate-700">メモ（設置場所・対応フラスコ・温度範囲など）</label>
+                <label id="machineMemoLabel" for="machineMemoInput" class="block text-xs font-semibold text-slate-700">メモ（設置場所・対応フラスコ・温度範囲など）</label>
                 <textarea id="machineMemoInput" rows="2" placeholder="例：培養室B / 100mL〜2Lフラスコ / 10〜50℃" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"></textarea>
               </div>
               <div class="flex justify-end">
@@ -825,13 +938,13 @@
 
         <!-- 登録済み機器一覧 -->
         <div class="space-y-2">
-          <h4 class="text-xs sm:text-sm font-bold text-slate-800">登録済みの機器</h4>
+          <h4 id="machineManageListTitle" class="text-xs sm:text-sm font-bold text-slate-800">登録済みの機器</h4>
           <div id="machineManageList" class="space-y-2"></div>
         </div>
 
         <!-- サンプルデータ初期化 -->
         <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[11px] text-slate-500">テスト用の初期シェイカー3台・予約データに戻したい場合</span>
+          <span class="text-[11px] text-slate-500">テスト用の初期サンプル機器（Shaker・HPLC）・予約データに戻したい場合</span>
           <div>
             <button id="btnResetDemoStep1" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-700 cursor-pointer">初期サンプルに戻す</button>
             <div id="resetDemoConfirm" class="hidden inline-flex items-center gap-1.5">
@@ -1142,16 +1255,17 @@
           </ul>
         </section>
 
-        <!-- 3. 実験条件の入力 -->
+        <!-- 3. 実験・測定条件の入力 -->
         <section class="space-y-1.5">
           <h4 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
             <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">3</span>
-            <span>実験条件（温度・回転数）の入力</span>
+            <span>タブ切替（Shaker / HPLC）と条件入力</span>
           </h4>
           <ul class="space-y-1 text-slate-600 pl-6">
-            <li>・<strong>温度（℃固定）</strong>：数値を直接入力するか、左右の <strong>− / ＋</strong> ボタン（長押し対応）で調整できます。</li>
-            <li>・<strong>回転数（rpm / spm）</strong>：単位ボタンで <strong>rpm</strong> か <strong>spm</strong> を選び、数値入力または <strong>− / ＋</strong> ボタンで設定できます。</li>
-            <li>・よく使う条件は下のプリセットチップからワンタップで入力できます。</li>
+            <li>・上部タブで <strong>Shaker</strong> と <strong>HPLC</strong> を切り替えて管理できます。</li>
+            <li>・<strong>Shaker</strong>：<strong>温度（℃）</strong>と<strong>回転数（rpm / spm）</strong>を入力できます。</li>
+            <li>・<strong>HPLC</strong>：機械ごとに登録された<strong>溶媒の種類・測定対象</strong>を確認したうえで、<strong>計測時間（分 / 時間）</strong>と<strong>サンプル数</strong>を記載できます（合計時間の終了日時へのワンタップ反映も可能）。</li>
+            <li>・タイムライン横幅スライダーを <strong>0%</strong> にすると<strong>約2週間先まで一望</strong>でき、左右スクロールで過去・未来へ無限に繋がって閲覧できます。</li>
           </ul>
         </section>
 
@@ -1315,6 +1429,14 @@
         '37℃ / 250 rpm',
         '4℃ / 静置'
       ];
+      const HPLC_CONDITION_PRESETS = [
+        '計測 15分 / 10サンプル',
+        '計測 20分 / 12サンプル',
+        '計測 30分 / 8サンプル',
+        '計測 10分 / 24サンプル',
+        '計測 60分 / 6サンプル',
+        'カラム洗浄・平衡化'
+      ];
 
       // Googleスプレッドシート風パレット（10列 × 8行）
       const COLOR_PALETTE_ROWS = [
@@ -1333,9 +1455,17 @@
         '試験管やビーカーを置くときはバランスを取ること',
         '相乗りしたいときは必ず予約者に事前に相談すること'
       ];
+      const DEFAULT_HPLC_RULES = [
+        '使用前に移動相（溶媒）の残量と廃液タンクの空きを確認すること',
+        '測定終了後はカラム洗浄・送液停止を確認すること'
+      ];
+      const TIMELINE_BUFFER_DAYS = 56; // 無限スクロール用の連続描画ウィンドウ日数
 
       // アプリケーション状態
       let state = {
+        activeCategory: 'shaker',               // 'shaker' | 'hplc'
+        machineModalCategory: 'shaker',         // 機器管理モーダル内の選択種別
+        resModalCategory: 'shaker',             // 予約モーダル内の機器種別
         machines: [],
         reservations: [],
         userHistory: [],
@@ -1343,12 +1473,13 @@
         registeredName: '',
         registeredColor: '',
         conditionSpeedUnit: 'rpm',
+        measureTimeUnit: '分',                  // '分' | '時間'
         adminMode: false,
         copiedReservation: null,
         undoStack: [],
         redoStack: [],
-        rangeDays: 7, // 7 | 14
-        viewStartDate: addDays(startOfDay(new Date()), -1),
+        bufferDays: TIMELINE_BUFFER_DAYS,
+        viewStartDate: addDays(startOfDay(new Date()), -14),
         tempPhotoDataUrl: '',
         isLoading: true,
         viewMode: 'auto',                       // 'auto' | 'pc' | 'mobile'
@@ -1357,13 +1488,14 @@
         mobileTimelineScrolledOnce: false,
         rulesDraft: [],
         settings: {
-          zoomPercent: 100,                     // 50 〜 300（ユーザーごと）
+          zoomPercent: 100,                     // 0 〜 200（0%＝約2週間先まで一望 / 100%＝標準）
           fitRows: false,                       // 初期OFFで標準66pxを優先表示
           machineRowHeight: DEFAULT_ROW_HEIGHT, // 44 〜 160 (px) 機器の帯の太さ（全員共有）
           gridDensity: 'normal',                // 'light' | 'normal' | 'dark'（全員共有）
           machineBorders: {},                   // { [machineId]: { color, width, style } }（全員共有）
           customColors: [...DEFAULT_CUSTOM_COLORS], // 全員共有
-          rules: [...DEFAULT_RULES]             // 全員共有（利用ルール）
+          rules: [...DEFAULT_RULES],            // 全員共有（Shaker利用ルール）
+          hplcRules: [...DEFAULT_HPLC_RULES]    // 全員共有（HPLC利用ルール）
         }
       };
 
@@ -1390,7 +1522,10 @@
       let toastActionCallback = null;
       let resizeTimer = null;
       let lastScrollerHeight = 0;
-      let lastTimelineMetrics = { totalWidth: 0, viewStartMs: 0, viewEndMs: 0 };
+      let lastScrollerWidth = 0;
+      let isAdjustingInfiniteScroll = false;
+      let timelineRangeRaf = 0;
+      let lastTimelineMetrics = { totalWidth: 0, viewStartMs: 0, viewEndMs: 0, dayWidth: 576, pxPerHour: 24 };
 
       // ローカル用の一意UIDを取得または生成して永続保存
       function getOrCreateLocalUid() {
@@ -1602,15 +1737,35 @@
         };
       }
 
+      function getMachineCategory(m) {
+        return (m && m.category === 'hplc') ? 'hplc' : 'shaker';
+      }
+
+      function getMachinesByCategory(cat = state.activeCategory) {
+        const target = cat === 'hplc' ? 'hplc' : 'shaker';
+        return state.machines.filter(m => getMachineCategory(m) === target);
+      }
+
+      function clampZoomPercent(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return 100;
+        return Math.max(0, Math.min(200, Math.round(n / 10) * 10));
+      }
+
       function renderShakerSvg(cls = 'w-5 h-5 text-slate-400') {
         return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5l-4.5 8.5A2 2 0 0 0 7.3 19h9.4a2 2 0 0 0 1.8-2.5L14 8V3"/><path d="M7.5 15h9"/></svg>`;
       }
 
-      function renderMachineThumbHtml(photoDataUrl, sizeCls = 'w-10 h-10', iconCls = 'w-5 h-5 text-slate-400') {
+      function renderHplcSvg(cls = 'w-5 h-5 text-slate-400') {
+        return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18"/><path d="M5 19c1.5-2 2.5-11 4-11s2 9 3.5 9 2-6 3.5-6 2 8 3.5 8"/></svg>`;
+      }
+
+      function renderMachineThumbHtml(photoDataUrl, sizeCls = 'w-10 h-10', iconCls = 'w-5 h-5 text-slate-400', category = 'shaker') {
         if (photoDataUrl) {
           return `<div class="${sizeCls} rounded-lg border border-slate-200 bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center"><img src="${escapeHtml(photoDataUrl)}" alt="機器写真" class="w-full h-full object-cover" onerror="this.style.display='none'"></div>`;
         }
-        return `<div class="${sizeCls} rounded-lg border border-slate-200 bg-slate-100 shrink-0 flex items-center justify-center">${renderShakerSvg(iconCls)}</div>`;
+        const svg = category === 'hplc' ? renderHplcSvg(iconCls) : renderShakerSvg(iconCls);
+        return `<div class="${sizeCls} rounded-lg border border-slate-200 bg-slate-100 shrink-0 flex items-center justify-center">${svg}</div>`;
       }
 
       function showToast(message, { actionLabel = '', onAction = null, duration = 3000 } = {}) {
@@ -1725,8 +1880,90 @@
       }
 
       // ==========================================
-      // 初期サンプルデータ生成
+      // 初期サンプルデータ生成（Shaker + HPLC）
       // ==========================================
+      function createInitialHplcDemoItems(baseDate = roundTo30Min(new Date()), nowMs = Date.now()) {
+        const myUid = getCurrentUserId();
+        const myDisplayName = (state.registeredName || 'あなた').trim();
+        const h1 = {
+          id: 'hplc_1',
+          category: 'hplc',
+          name: 'HPLC A（島津 Prominence）',
+          solvent: '水 / アセトニトリル (0.1% ギ酸)',
+          target: '低分子化合物・ペプチド定量用',
+          memo: '分析室201 / ODS C18カラム / UV・PDA検出器',
+          photoDataUrl: '',
+          order: 10,
+          createdAt: nowMs + 10
+        };
+        const h2 = {
+          id: 'hplc_2',
+          category: 'hplc',
+          name: 'HPLC B（糖・有機酸分析系）',
+          solvent: '5mM 硫酸水溶液（イソクラティック）',
+          target: 'グルコース・有機酸・アルコール分析用',
+          memo: '分析室201 / イオン排除カラム / RID示差屈折計',
+          photoDataUrl: '',
+          order: 11,
+          createdAt: nowMs + 11
+        };
+        const h3 = {
+          id: 'hplc_3',
+          category: 'hplc',
+          name: 'HPLC C（順相・キラル分析系）',
+          solvent: 'ヘキサン / 2-プロパノール (90:10)',
+          target: '光学異性体（キラル）・脂溶性サンプル用',
+          memo: '分析室203 / Chiralpakカラム / UV 254nm',
+          photoDataUrl: '',
+          order: 12,
+          createdAt: nowMs + 12
+        };
+
+        const hr1Start = new Date(baseDate.getTime() - 1 * MS_HOUR);
+        const hr1End = new Date(baseDate.getTime() + 2.5 * MS_HOUR);
+        const hr2Start = new Date(baseDate.getTime() + 4 * MS_HOUR);
+        const hr2End = new Date(baseDate.getTime() + 8 * MS_HOUR);
+
+        return {
+          machines: [h1, h2, h3],
+          reservations: [
+            {
+              id: 'res_demo_hplc_1',
+              machineId: h1.id,
+              ownerId: myUid,
+              userName: myDisplayName,
+              condition: '計測 15分 / 12サンプル',
+              measureTimeValue: '15',
+              measureTimeUnit: '分',
+              sampleCount: '12',
+              note: '流速1.0mL/min・終了後カラム洗浄30分',
+              color: '',
+              startISO: hr1Start.toISOString(),
+              endISO: hr1End.toISOString()
+            },
+            {
+              id: 'res_demo_hplc_2',
+              machineId: h2.id,
+              ownerId: 'demo_user_sato',
+              userName: '佐藤',
+              condition: '計測 20分 / 10サンプル',
+              measureTimeValue: '20',
+              measureTimeUnit: '分',
+              sampleCount: '10',
+              note: '培養上清サンプル・標準検量線込み',
+              color: '#0d9488',
+              startISO: hr2Start.toISOString(),
+              endISO: hr2End.toISOString()
+            }
+          ],
+          borders: {
+            [h1.id]: { color: '#0d9488', width: 2, style: 'solid' },
+            [h2.id]: { color: '#6366f1', width: 2, style: 'solid' },
+            [h3.id]: { color: '#f59e0b', width: 2, style: 'solid' }
+          }
+        };
+      }
+
       function createInitialDemoData() {
         const now = new Date();
         const base = roundTo30Min(now);
@@ -1735,6 +1972,7 @@
         const myDisplayName = (state.registeredName || 'あなた').trim();
         const m1 = {
           id: 'shaker_1',
+          category: 'shaker',
           name: 'シェイカー A（恒温振盪培養器）',
           memo: '培養室A / 50mL〜1Lフラスコ対応 / 4〜60℃',
           photoDataUrl: '',
@@ -1743,6 +1981,7 @@
         };
         const m2 = {
           id: 'shaker_2',
+          category: 'shaker',
           name: 'シェイカー B（大容量インキュベーター）',
           memo: '培養室A / 500mL〜3Lフラスコ対応 / 15〜50℃',
           photoDataUrl: '',
@@ -1751,6 +1990,7 @@
         };
         const m3 = {
           id: 'shaker_3',
+          category: 'shaker',
           name: 'シェイカー C（小型卓上シェイカー）',
           memo: '実験室302 / 試験管・100mLフラスコ / 室温〜45℃',
           photoDataUrl: '',
@@ -1767,8 +2007,10 @@
         const r4Start = new Date(base.getTime() + 14 * MS_HOUR);
         const r4End = new Date(base.getTime() + 22 * MS_HOUR);
 
+        const hplcDemo = createInitialHplcDemoItems(base, nowMs);
+
         return {
-          machines: [m1, m2, m3],
+          machines: [m1, m2, m3, ...hplcDemo.machines],
           reservations: [
             {
               id: 'res_demo_1',
@@ -1813,7 +2055,8 @@
               color: '#38761d',
               startISO: r4Start.toISOString(),
               endISO: r4End.toISOString()
-            }
+            },
+            ...hplcDemo.reservations
           ],
           settings: {
             machineRowHeight: DEFAULT_ROW_HEIGHT,
@@ -1821,10 +2064,12 @@
             machineBorders: {
               [m1.id]: { color: '#3b82f6', width: 2, style: 'solid' },
               [m2.id]: { color: '#f97316', width: 2, style: 'solid' },
-              [m3.id]: { color: '#10b981', width: 2, style: 'solid' }
+              [m3.id]: { color: '#10b981', width: 2, style: 'solid' },
+              ...hplcDemo.borders
             },
             customColors: [...DEFAULT_CUSTOM_COLORS],
-            rules: [...DEFAULT_RULES]
+            rules: [...DEFAULT_RULES],
+            hplcRules: [...DEFAULT_HPLC_RULES]
           }
         };
       }
@@ -1851,6 +2096,7 @@
         if (isCloudConnected) return true;
         try {
           const payload = {
+            hplcSeeded: true,
             machines: overrides.machines ?? state.machines,
             reservations: overrides.reservations ?? state.reservations,
             settings: overrides.settings ?? {
@@ -1858,7 +2104,8 @@
               gridDensity: state.settings.gridDensity,
               machineBorders: state.settings.machineBorders || {},
               customColors: Array.isArray(state.settings.customColors) ? state.settings.customColors : [...DEFAULT_CUSTOM_COLORS],
-              rules: Array.isArray(state.settings.rules) ? state.settings.rules : [...DEFAULT_RULES]
+              rules: Array.isArray(state.settings.rules) ? state.settings.rules : [...DEFAULT_RULES],
+              hplcRules: Array.isArray(state.settings.hplcRules) ? state.settings.hplcRules : [...DEFAULT_HPLC_RULES]
             }
           };
           localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(payload));
@@ -1884,10 +2131,11 @@
       function saveLocalPrefsNow() {
         try {
           localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify({
+            activeCategory: state.activeCategory === 'hplc' ? 'hplc' : 'shaker',
             lastUser: state.lastUser || '',
             registeredName: state.registeredName || '',
             registeredColor: normalizeHex(state.registeredColor) || '',
-            zoomPercent: state.settings.zoomPercent || 100,
+            zoomPercent: clampZoomPercent(state.settings.zoomPercent),
             fitRows: !!state.settings.fitRows,
             viewMode: ['auto', 'pc', 'mobile'].includes(state.viewMode) ? state.viewMode : 'auto'
           }));
@@ -1903,7 +2151,7 @@
 
       function buildBackupPayload(reason = 'auto') {
         return {
-          version: 2,
+          version: 3,
           savedAt: new Date().toISOString(),
           reason,
           machines: state.machines.map(m => ({ ...m })),
@@ -1913,14 +2161,15 @@
             gridDensity: state.settings.gridDensity,
             machineBorders: state.settings.machineBorders || {},
             customColors: Array.isArray(state.settings.customColors) ? state.settings.customColors : [...DEFAULT_CUSTOM_COLORS],
-            rules: Array.isArray(state.settings.rules) ? state.settings.rules : [...DEFAULT_RULES]
+            rules: Array.isArray(state.settings.rules) ? state.settings.rules : [...DEFAULT_RULES],
+            hplcRules: Array.isArray(state.settings.hplcRules) ? state.settings.hplcRules : [...DEFAULT_HPLC_RULES]
           }
         };
       }
 
       function computeDataSignature(machines, reservations) {
         return JSON.stringify({
-          m: machines.map(m => [m.id, m.name, m.memo, m.order]),
+          m: machines.map(m => [m.id, m.category || 'shaker', m.name, m.solvent || '', m.target || '', m.memo, m.order]),
           r: reservations.map(r => [r.id, r.machineId, r.userName, r.condition, r.note, r.color, r.startISO, r.endISO]).sort((a, b) => String(a[0]).localeCompare(String(b[0])))
         });
       }
@@ -2139,6 +2388,7 @@
               machineBorders: payload.settings.machineBorders || state.settings.machineBorders,
               customColors: Array.isArray(payload.settings.customColors) ? payload.settings.customColors : state.settings.customColors,
               rules: Array.isArray(payload.settings.rules) ? payload.settings.rules : state.settings.rules,
+              hplcRules: Array.isArray(payload.settings.hplcRules) ? payload.settings.hplcRules : state.settings.hplcRules,
               updatedAt: new Date().toISOString()
             }, { merge: true }));
           }
@@ -2460,6 +2710,7 @@
             machineBorders: state.settings.machineBorders || {},
             customColors: Array.isArray(state.settings.customColors) ? state.settings.customColors : [...DEFAULT_CUSTOM_COLORS],
             rules: Array.isArray(state.settings.rules) ? state.settings.rules : [...DEFAULT_RULES],
+            hplcRules: Array.isArray(state.settings.hplcRules) ? state.settings.hplcRules : [...DEFAULT_HPLC_RULES],
             updatedAt: new Date().toISOString()
           }, { merge: true });
           setSyncStatus('synced');
@@ -2482,10 +2733,11 @@
         if (!isCloudConnected || !currentUser || !db) return;
         try {
           await setDoc(getUserPrefsDoc(), {
+            activeCategory: state.activeCategory === 'hplc' ? 'hplc' : 'shaker',
             lastUser: state.lastUser || '',
             registeredName: state.registeredName || '',
             registeredColor: normalizeHex(state.registeredColor) || '',
-            zoomPercent: state.settings.zoomPercent || 100,
+            zoomPercent: clampZoomPercent(state.settings.zoomPercent),
             fitRows: !!state.settings.fitRows,
             updatedAt: new Date().toISOString()
           }, { merge: true });
@@ -2505,19 +2757,69 @@
         if (!isCloudConnected || !currentUser || !db) return;
         try {
           const metaSnap = await getDoc(getMetaDoc());
-          if (metaSnap.exists()) return;
+          if (metaSnap.exists()) {
+            const metaData = metaSnap.data() || {};
+            // 既存のShakerデータを一切壊さず、初回のみHPLCサンプル機器を自動追加
+            if (!metaData.hplcSeededVersion) {
+              const mSnap = await getDocs(getMachinesCol());
+              let hasHplc = false;
+              mSnap.forEach(d => {
+                if ((d.data() || {}).category === 'hplc') hasHplc = true;
+              });
+              if (!hasHplc) {
+                const hplcDemo = createInitialHplcDemoItems();
+                const tasks = [];
+                hplcDemo.machines.forEach(m => {
+                  const { id, ...data } = m;
+                  tasks.push(setDoc(doc(getMachinesCol(), id), data));
+                });
+                hplcDemo.reservations.forEach(r => {
+                  const { id, ...data } = r;
+                  tasks.push(setDoc(doc(getReservationsCol(), id), data));
+                });
+                const sharedSnap = await getDoc(getSharedSettingsDoc());
+                const sharedData = sharedSnap.exists() ? (sharedSnap.data() || {}) : {};
+                const mergedBorders = { ...hplcDemo.borders, ...(sharedData.machineBorders || {}) };
+                tasks.push(setDoc(getSharedSettingsDoc(), {
+                  machineBorders: mergedBorders,
+                  hplcRules: Array.isArray(sharedData.hplcRules) ? sharedData.hplcRules : [...DEFAULT_HPLC_RULES],
+                  updatedAt: new Date().toISOString()
+                }, { merge: true }));
+                await Promise.all(tasks);
+              }
+              await setDoc(getMetaDoc(), { hplcSeededVersion: 1 }, { merge: true });
+            }
+            return;
+          }
 
           const [mSnap, rSnap] = await Promise.all([
             getDocs(getMachinesCol()),
             getDocs(getReservationsCol())
           ]);
           if (!mSnap.empty || !rSnap.empty) {
-            await setDoc(getMetaDoc(), { seededAt: new Date().toISOString(), seedVersion: 1 }, { merge: true });
+            let hasHplc = false;
+            mSnap.forEach(d => {
+              if ((d.data() || {}).category === 'hplc') hasHplc = true;
+            });
+            if (!hasHplc) {
+              const hplcDemo = createInitialHplcDemoItems();
+              const tasks = [];
+              hplcDemo.machines.forEach(m => {
+                const { id, ...data } = m;
+                tasks.push(setDoc(doc(getMachinesCol(), id), data));
+              });
+              hplcDemo.reservations.forEach(r => {
+                const { id, ...data } = r;
+                tasks.push(setDoc(doc(getReservationsCol(), id), data));
+              });
+              await Promise.all(tasks);
+            }
+            await setDoc(getMetaDoc(), { seededAt: new Date().toISOString(), seedVersion: 1, hplcSeededVersion: 1 }, { merge: true });
             return;
           }
 
           const demo = createInitialDemoData();
-          await setDoc(getMetaDoc(), { seededAt: new Date().toISOString(), seedVersion: 1 });
+          await setDoc(getMetaDoc(), { seededAt: new Date().toISOString(), seedVersion: 1, hplcSeededVersion: 1 });
           const tasks = [];
           demo.machines.forEach(m => {
             const { id, ...data } = m;
@@ -2533,6 +2835,7 @@
             machineBorders: demo.settings.machineBorders,
             customColors: demo.settings.customColors,
             rules: demo.settings.rules,
+            hplcRules: demo.settings.hplcRules,
             updatedAt: new Date().toISOString()
           }));
           await Promise.all(tasks);
@@ -2554,7 +2857,8 @@
             gridDensity: demo.settings.gridDensity,
             machineBorders: demo.settings.machineBorders,
             customColors: demo.settings.customColors,
-            rules: [...demo.settings.rules]
+            rules: [...demo.settings.rules],
+            hplcRules: [...demo.settings.hplcRules]
           };
           const ok = saveLocalDataNow();
           saveLocalPrefsNow();
@@ -2587,9 +2891,10 @@
             machineBorders: demo.settings.machineBorders,
             customColors: demo.settings.customColors,
             rules: [...demo.settings.rules],
+            hplcRules: [...demo.settings.hplcRules],
             updatedAt: new Date().toISOString()
           }));
-          addTasks.push(setDoc(getMetaDoc(), { seededAt: new Date().toISOString(), seedVersion: 1 }, { merge: true }));
+          addTasks.push(setDoc(getMetaDoc(), { seededAt: new Date().toISOString(), seedVersion: 1, hplcSeededVersion: 1 }, { merge: true }));
           await Promise.all(addTasks);
 
           state.machines = demo.machines;
@@ -2601,7 +2906,8 @@
             gridDensity: demo.settings.gridDensity,
             machineBorders: demo.settings.machineBorders,
             customColors: demo.settings.customColors,
-            rules: [...demo.settings.rules]
+            rules: [...demo.settings.rules],
+            hplcRules: [...demo.settings.hplcRules]
           };
           saveUserPrefsNow();
           setSyncStatus('synced');
@@ -2715,6 +3021,9 @@
             if (Array.isArray(d.rules)) {
               state.settings.rules = d.rules.map(x => String(x || '').trim()).filter(Boolean);
             }
+            if (Array.isArray(d.hplcRules)) {
+              state.settings.hplcRules = d.hplcRules.map(x => String(x || '').trim()).filter(Boolean);
+            }
             handleRemoteUpdate(isRemote);
           },
           (error) => {
@@ -2744,7 +3053,7 @@
             }
             if (typeof d.zoomPercent === 'number' &&
                 (!document.activeElement || document.activeElement.id !== 'zoomSlider')) {
-              state.settings.zoomPercent = Math.max(50, Math.min(300, d.zoomPercent));
+              state.settings.zoomPercent = clampZoomPercent(d.zoomPercent);
               shouldRender = true;
             }
             if (typeof d.fitRows === 'boolean') {
@@ -2768,12 +3077,15 @@
         // 起動直後にローカルキャッシュから登録名を復元してUI反映
         const cachedPrefs = loadLocalPrefs();
         if (cachedPrefs && typeof cachedPrefs === 'object') {
+          if (cachedPrefs.activeCategory === 'hplc' || cachedPrefs.activeCategory === 'shaker') {
+            state.activeCategory = cachedPrefs.activeCategory;
+          }
           if (typeof cachedPrefs.lastUser === 'string') state.lastUser = cachedPrefs.lastUser;
           if (typeof cachedPrefs.registeredName === 'string') state.registeredName = cachedPrefs.registeredName;
           else if (cachedPrefs.lastUser) state.registeredName = cachedPrefs.lastUser;
           if (typeof cachedPrefs.registeredColor === 'string') state.registeredColor = normalizeHex(cachedPrefs.registeredColor);
           if (typeof cachedPrefs.zoomPercent === 'number') {
-            state.settings.zoomPercent = Math.max(50, Math.min(300, cachedPrefs.zoomPercent));
+            state.settings.zoomPercent = clampZoomPercent(cachedPrefs.zoomPercent);
           }
           if (typeof cachedPrefs.fitRows === 'boolean') {
             state.settings.fitRows = cachedPrefs.fitRows;
@@ -2807,6 +3119,17 @@
               if (Array.isArray(saved.settings.rules)) {
                 state.settings.rules = saved.settings.rules.map(x => String(x || '').trim()).filter(Boolean);
               }
+              if (Array.isArray(saved.settings.hplcRules)) {
+                state.settings.hplcRules = saved.settings.hplcRules.map(x => String(x || '').trim()).filter(Boolean);
+              }
+            }
+            // 旧ローカルデータにHPLCが未投入の場合は初回のみサンプルHPLCを追加
+            if (!saved.hplcSeeded && !state.machines.some(m => getMachineCategory(m) === 'hplc')) {
+              const hplcDemo = createInitialHplcDemoItems();
+              state.machines = [...state.machines, ...hplcDemo.machines];
+              state.reservations = [...state.reservations, ...hplcDemo.reservations];
+              state.settings.machineBorders = { ...hplcDemo.borders, ...(state.settings.machineBorders || {}) };
+              saveLocalDataNow();
             }
           } else {
             const demo = createInitialDemoData();
@@ -2817,7 +3140,9 @@
               machineRowHeight: demo.settings.machineRowHeight,
               gridDensity: demo.settings.gridDensity,
               machineBorders: demo.settings.machineBorders,
-              customColors: demo.settings.customColors
+              customColors: demo.settings.customColors,
+              rules: [...demo.settings.rules],
+              hplcRules: [...demo.settings.hplcRules]
             };
             saveLocalDataNow();
           }
@@ -2972,8 +3297,86 @@
         showToast(`表示モードを「${label}」に切り替えました`);
       }
 
+      function getActiveRules() {
+        if (state.activeCategory === 'hplc') {
+          return Array.isArray(state.settings.hplcRules) ? state.settings.hplcRules : DEFAULT_HPLC_RULES;
+        }
+        return Array.isArray(state.settings.rules) ? state.settings.rules : DEFAULT_RULES;
+      }
+
+      function updateCategoryTabsUI() {
+        const now = new Date();
+        const isHplc = state.activeCategory === 'hplc';
+
+        // ブランドアイコン切替
+        const iconWrap = document.getElementById('headerBrandIconWrap');
+        if (iconWrap) {
+          iconWrap.className = `w-8 h-8 rounded-lg ${isHplc ? 'bg-teal-600' : 'bg-blue-600'} text-white flex items-center justify-center shrink-0 shadow-sm transition-colors`;
+          iconWrap.innerHTML = isHplc
+            ? renderHplcSvg('w-5 h-5 text-white')
+            : renderShakerSvg('w-5 h-5 text-white');
+        }
+
+        // 各カテゴリの空き台数バッジを更新
+        ['shaker', 'hplc'].forEach(cat => {
+          const list = getMachinesByCategory(cat);
+          let free = 0;
+          list.forEach(m => {
+            if (!getMachineStatus(m.id, now).isBusy) free++;
+          });
+          document.querySelectorAll(`[data-cat-count="${cat}"]`).forEach(badge => {
+            badge.textContent = list.length > 0 ? `空き ${free}/${list.length}` : '0台';
+            const isSelected = state.activeCategory === cat;
+            if (isSelected) {
+              badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none bg-white/25 text-white';
+            } else {
+              badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none bg-slate-200/80 text-slate-700';
+            }
+          });
+        });
+
+        // タブボタンのアクティブ状態（PC用・モバイル用共通）
+        document.querySelectorAll('.category-tab-btn[data-category-tab]').forEach(btn => {
+          const cat = btn.getAttribute('data-category-tab');
+          const active = cat === state.activeCategory;
+          const isMobileBar = btn.classList.contains('flex-1');
+          btn.setAttribute('aria-selected', String(active));
+          if (active) {
+            const activeBg = cat === 'hplc'
+              ? 'bg-teal-600 text-white shadow-sm border-teal-600'
+              : 'bg-blue-600 text-white shadow-sm border-blue-600';
+            btn.className = isMobileBar
+              ? `category-tab-btn flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${activeBg}`
+              : `category-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${activeBg}`;
+          } else {
+            btn.className = isMobileBar
+              ? 'category-tab-btn flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition cursor-pointer'
+              : 'category-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition cursor-pointer';
+          }
+        });
+
+        // セクション見出しの明示
+        const statusTitle = document.getElementById('statusSectionTitle');
+        if (statusTitle) {
+          statusTitle.textContent = isHplc ? 'HPLC 現在の稼働状況' : 'Shaker 現在の稼働状況';
+        }
+        const tlTitle = document.getElementById('timelineSectionTitle');
+        if (tlTitle) {
+          tlTitle.textContent = isHplc ? 'HPLC タイムライン' : 'Shaker タイムライン';
+        }
+      }
+
+      function setActiveCategory(cat) {
+        const next = cat === 'hplc' ? 'hplc' : 'shaker';
+        if (state.activeCategory === next) return;
+        state.activeCategory = next;
+        closeQuickPopover();
+        saveUserPrefsNow();
+        renderAll();
+      }
+
       function renderRules() {
-        const rules = Array.isArray(state.settings.rules) ? state.settings.rules : DEFAULT_RULES;
+        const rules = getActiveRules();
         const barList = document.getElementById('rulesList');
         const helpList = document.getElementById('helpRulesList');
 
@@ -3042,7 +3445,7 @@
       }
 
       function openRulesModal() {
-        state.rulesDraft = Array.isArray(state.settings.rules) ? [...state.settings.rules] : [...DEFAULT_RULES];
+        state.rulesDraft = [...getActiveRules()];
         document.getElementById('newRuleInput').value = '';
         renderRulesEditList();
         document.getElementById('rulesModal').classList.remove('hidden');
@@ -3054,22 +3457,25 @@
 
       function renderAll() {
         updateHeaderClock();
+        updateCategoryTabsUI();
         renderStatusCards();
         renderRules();
         renderTimeline();
       }
 
-      // 1. 現在の稼働状況カード（コンパクト表示）
+      // 1. 現在の稼働状況カード（コンパクト表示・HPLC溶媒/測定対象対応）
       function renderStatusCards() {
         const grid = document.getElementById('machineStatusGrid');
         const summaryBadge = document.getElementById('statusSummaryBadge');
         if (!grid || !summaryBadge) return;
         const now = new Date();
+        const visibleMachines = getMachinesByCategory();
+        const catLabel = state.activeCategory === 'hplc' ? 'HPLC' : 'Shaker';
 
-        if (state.machines.length === 0) {
+        if (visibleMachines.length === 0) {
           grid.innerHTML = `
             <div class="col-span-full bg-white border border-slate-200 rounded-xl p-4 text-center text-xs sm:text-sm text-slate-500">
-              機器が登録されていません。ヘッダーの「機器管理」から追加してください。
+              ${catLabel} の機器が登録されていません。ヘッダーの「機器管理」から追加してください。
             </div>
           `;
           summaryBadge.textContent = '機器 0 台';
@@ -3077,7 +3483,8 @@
         }
 
         let freeCount = 0;
-        const html = state.machines.map(m => {
+        const html = visibleMachines.map(m => {
+          const isHplc = getMachineCategory(m) === 'hplc';
           const st = getMachineStatus(m.id, now);
           if (!st.isBusy) freeCount++;
           const b = getMachineBorder(m.id);
@@ -3093,20 +3500,27 @@
             ? `<span class="text-[10px] font-mono text-orange-700 font-semibold shrink-0">〜${formatMDHM(new Date(st.activeRes.endISO))}</span>`
             : '';
 
+          const hplcSpecHtml = isHplc
+            ? `<div class="flex flex-wrap items-center gap-1 mt-0.5">
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-900 text-[10px] font-medium truncate max-w-full" title="溶媒の種類: ${escapeHtml(m.solvent || '未設定')}">溶媒: ${escapeHtml(m.solvent || '未設定')}</span>
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-900 text-[10px] font-medium truncate max-w-full" title="測定対象: ${escapeHtml(m.target || '未設定')}">対象: ${escapeHtml(m.target || '未設定')}</span>
+              </div>`
+            : '';
+
           let detailLine = '';
           if (st.isBusy && st.activeRes) {
             const r = st.activeRes;
             const summary = [r.userName, r.condition, r.note].filter(Boolean).join(' / ');
-            detailLine = `<div class="text-[11px] text-slate-700 truncate" title="${escapeHtml(summary)}">
+            detailLine = `<div class="text-[11px] text-slate-700 truncate mt-0.5" title="${escapeHtml(summary)}">
               <span class="font-semibold">${escapeHtml(r.userName)}</span>${r.condition ? ` <span class="text-slate-600">(${escapeHtml(r.condition)})</span>` : ''}${r.note ? ` <span class="text-[10px] text-slate-500">・${escapeHtml(r.note)}</span>` : ''}
             </div>`;
           } else if (st.nextUpcoming) {
             const u = st.nextUpcoming;
-            detailLine = `<div class="text-[10px] text-slate-500 truncate" title="${escapeHtml(u.userName)} ${escapeHtml(u.condition || '')}">
-              次予約: <span class="font-mono">${formatMDHM(new Date(u.startISO))}</span>〜 ${escapeHtml(u.userName)}
+            detailLine = `<div class="text-[10px] text-slate-500 truncate mt-0.5" title="${escapeHtml(u.userName)} ${escapeHtml(u.condition || '')}">
+              次予約: <span class="font-mono">${formatMDHM(new Date(u.startISO))}</span>〜 ${escapeHtml(u.userName)}${u.condition ? ` (${escapeHtml(u.condition)})` : ''}
             </div>`;
           } else {
-            detailLine = `<div class="text-[10px] text-slate-400 truncate">以降の予定はありません</div>`;
+            detailLine = `<div class="text-[10px] text-slate-400 truncate mt-0.5">以降の予定はありません</div>`;
           }
 
           const nextFreeText = st.isBusy
@@ -3115,18 +3529,19 @@
 
           return `
             <div class="bg-white rounded-lg px-2 py-1.5 shadow-sm flex flex-col gap-1 min-w-0" style="${borderStyle}">
-              <div class="flex items-center gap-2 min-w-0">
-                ${renderMachineThumbHtml(m.photoDataUrl, 'w-8 h-8', 'w-4 h-4 text-slate-400')}
+              <div class="flex items-start gap-2 min-w-0">
+                ${renderMachineThumbHtml(m.photoDataUrl, 'w-8 h-8 mt-0.5', 'w-4 h-4 text-slate-400', isHplc ? 'hplc' : 'shaker')}
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-1 min-w-0">
                     ${badgeHtml}
                     <span class="text-[11px] font-bold text-slate-900 truncate" title="${escapeHtml(m.name)}">${escapeHtml(m.name)}</span>
                     ${untilLabel}
                   </div>
+                  ${hplcSpecHtml}
                   ${detailLine}
                 </div>
               </div>
-              <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 mt-auto">
                 <div class="text-[10px] text-slate-600 truncate leading-tight">${nextFreeText}</div>
                 <button type="button" data-quick-book-machine="${escapeHtml(m.id)}" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 shrink-0 transition cursor-pointer leading-tight">
                   ${st.isBusy ? '次枠を予約' : '今すぐ予約'}
@@ -3137,7 +3552,7 @@
         }).join('');
 
         grid.innerHTML = html;
-        summaryBadge.textContent = `空き ${freeCount} / ${state.machines.length} 台`;
+        summaryBadge.textContent = `空き ${freeCount} / ${visibleMachines.length} 台`;
         summaryBadge.className = freeCount > 0
           ? 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800'
           : 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-800';
@@ -3189,8 +3604,9 @@
 
       // PC画面の縦幅に合わせて各機器行の最適な高さを算出（均等表示モード）
       function getEffectiveRowHeight() {
+        const visibleMachines = getMachinesByCategory();
         const isDesktopFit = window.innerWidth >= 1024 && window.innerHeight >= 520;
-        if (!state.settings.fitRows || !isDesktopFit || state.machines.length === 0) {
+        if (!state.settings.fitRows || !isDesktopFit || visibleMachines.length === 0) {
           return state.settings.machineRowHeight;
         }
         const scroller = document.getElementById('timelineScrollContainer');
@@ -3198,7 +3614,7 @@
         if (availH <= 0) {
           return state.settings.machineRowHeight;
         }
-        const n = state.machines.length;
+        const n = visibleMachines.length;
         const headerH = 45; // 日付行(24px) + 時間行(20px) + 下線(1px)
         const overhead = 4 + Math.max(0, n - 1) * 3; // py-[2px] + gap-[3px]
         const fitPx = Math.floor((availH - headerH - overhead - 2) / n);
@@ -3206,20 +3622,98 @@
         return Math.max(56, Math.min(240, fitPx));
       }
 
-      // 2. タイムライン（ガントチャート）描画
+      // タイムライン左列の現在の幅(px)とトラック可視領域幅(px)を取得
+      function getLeftColWidthPx() {
+        if (state.isMobileView) return 118;
+        return window.innerWidth >= 640 ? 232 : 142;
+      }
+
+      function getTrackViewportWidthPx() {
+        const scroller = document.getElementById('timelineScrollContainer');
+        const scrollerW = (scroller && scroller.clientWidth > 0) ? scroller.clientWidth : Math.max(360, window.innerWidth - 32);
+        return Math.max(220, scrollerW - getLeftColWidthPx());
+      }
+
+      // ズーム%(0〜200)から1日あたりの整数ピクセル幅を算出（0%＝現在＋約2週間先まで1画面表示）
+      function getDayWidthForZoom(zoomPercent = state.settings.zoomPercent) {
+        const z = clampZoomPercent(zoomPercent);
+        const trackW = getTrackViewportWidthPx();
+        // 0%時：左側に約0.5日分＋右側に14日（2週間先）＝計14.5日分がトラック可視領域に収まる幅
+        const minDayW = Math.max(44, trackW / 14.5);
+        const stdDayW = 24 * BASE_PX_PER_HOUR; // 100%時 = 576px/日 (24px/h)
+        const maxDayW = 24 * 60;               // 200%時 = 1440px/日 (60px/h)
+
+        let rawDayW;
+        if (z <= 100) {
+          if (minDayW >= stdDayW) {
+            rawDayW = stdDayW;
+          } else {
+            rawDayW = minDayW * Math.pow(stdDayW / minDayW, z / 100);
+          }
+        } else {
+          rawDayW = stdDayW * Math.pow(maxDayW / stdDayW, (z - 100) / 100);
+        }
+        return Math.max(44, Math.round(rawDayW));
+      }
+
+      // 現在画面内に見えている日付範囲をツールバーに表示
+      function updateVisibleRangeLabel() {
+        const rangeLabel = document.getElementById('timelineRangeLabel');
+        const scroller = document.getElementById('timelineScrollContainer');
+        if (!rangeLabel || !scroller) return;
+        const { totalWidth, viewStartMs, viewEndMs } = lastTimelineMetrics;
+        if (totalWidth <= 0 || viewEndMs <= viewStartMs) return;
+
+        const trackW = getTrackViewportWidthPx();
+        const leftPx = Math.max(0, scroller.scrollLeft);
+        const rightPx = Math.min(totalWidth, leftPx + trackW);
+
+        const visStart = new Date(viewStartMs + (leftPx / totalWidth) * (viewEndMs - viewStartMs));
+        const visEnd = new Date(Math.max(visStart.getTime(), viewStartMs + (rightPx / totalWidth) * (viewEndMs - viewStartMs) - 1));
+        const spanDays = Math.max(1, Math.round((rightPx - leftPx) / Math.max(1, lastTimelineMetrics.dayWidth) * 10) / 10);
+        const spanText = spanDays >= 3 ? `（約${Math.round(spanDays)}日間表示）` : '';
+        rangeLabel.textContent = `${formatMD(visStart)}(${WEEKDAYS[visStart.getDay()]}) 〜 ${formatMD(visEnd)}(${WEEKDAYS[visEnd.getDay()]})${spanText}`;
+      }
+
+      // 左右端へ近づいたときに描画ウィンドウを継ぎ目なくスライドさせて無限スクロールを実現
+      function handleTimelineScroll() {
+        if (timelineRangeRaf) cancelAnimationFrame(timelineRangeRaf);
+        timelineRangeRaf = requestAnimationFrame(updateVisibleRangeLabel);
+
+        if (isAdjustingInfiniteScroll || dragState || dragCreateState) return;
+        const scroller = document.getElementById('timelineScrollContainer');
+        if (!scroller) return;
+
+        const dayWidth = lastTimelineMetrics.dayWidth || 576;
+        const edgeThresholdPx = 9 * dayWidth;
+        const shiftDays = 14;
+        const shiftPx = shiftDays * dayWidth;
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        if (maxScroll <= 0) return;
+
+        if (scroller.scrollLeft < edgeThresholdPx) {
+          isAdjustingInfiniteScroll = true;
+          const prevLeft = scroller.scrollLeft;
+          state.viewStartDate = addDays(state.viewStartDate, -shiftDays);
+          renderTimeline();
+          scroller.scrollLeft = prevLeft + shiftPx;
+          updateVisibleRangeLabel();
+          isAdjustingInfiniteScroll = false;
+        } else if (maxScroll - scroller.scrollLeft < edgeThresholdPx) {
+          isAdjustingInfiniteScroll = true;
+          const prevLeft = scroller.scrollLeft;
+          state.viewStartDate = addDays(state.viewStartDate, shiftDays);
+          renderTimeline();
+          scroller.scrollLeft = Math.max(0, prevLeft - shiftPx);
+          updateVisibleRangeLabel();
+          isAdjustingInfiniteScroll = false;
+        }
+      }
+
+      // 2. タイムライン（無限連続ガントチャート）描画
       function renderTimeline() {
         const canvas = document.getElementById('timelineCanvas');
         if (!canvas) return;
-
-        // ツールバーUI状態同期
-        document.querySelectorAll('.range-days-btn').forEach(btn => {
-          const days = Number(btn.getAttribute('data-range-days'));
-          if (days === state.rangeDays) {
-            btn.className = 'range-days-btn px-2 py-1 rounded text-xs font-semibold bg-blue-600 text-white cursor-pointer';
-          } else {
-            btn.className = 'range-days-btn px-2 py-1 rounded text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer';
-          }
-        });
 
         const zoomSlider = document.getElementById('zoomSlider');
         const zoomLabel = document.getElementById('zoomLabel');
@@ -3240,59 +3734,76 @@
           }
         });
 
+        const visibleMachines = getMachinesByCategory();
+        const isHplcTab = state.activeCategory === 'hplc';
         const now = new Date();
         const nowMs = now.getTime();
         const viewStartMs = state.viewStartDate.getTime();
-        const totalHours = state.rangeDays * 24;
+        const totalDays = state.bufferDays || TIMELINE_BUFFER_DAYS;
+        const totalHours = totalDays * 24;
         const viewEndMs = viewStartMs + totalHours * MS_HOUR;
 
-        const rangeEndDate = new Date(viewEndMs - 1);
-        const rangeLabel = document.getElementById('timelineRangeLabel');
-        if (rangeLabel) {
-          rangeLabel.textContent = `${formatMD(state.viewStartDate)}(${WEEKDAYS[state.viewStartDate.getDay()]}) 〜 ${formatMD(rangeEndDate)}(${WEEKDAYS[rangeEndDate.getDay()]})`;
-        }
-
-        const pxPerHour = BASE_PX_PER_HOUR * (state.settings.zoomPercent / 100);
-        const totalWidth = Math.max(480, Math.round(totalHours * pxPerHour));
+        const dayWidth = getDayWidthForZoom(state.settings.zoomPercent);
+        const pxPerHour = dayWidth / 24;
+        const totalWidth = totalDays * dayWidth;
         const rowHeight = getEffectiveRowHeight();
         const gridColors = getGridLineColors();
 
-        lastTimelineMetrics = { totalWidth, viewStartMs, viewEndMs };
+        lastTimelineMetrics = { totalWidth, viewStartMs, viewEndMs, dayWidth, pxPerHour };
 
-        // 日付・時刻ヘッダー生成
+        // 日付・時刻ヘッダー生成（0%の縮小表示でも文字が重ならないよう自動最適化）
         let dayHeadersHtml = '';
         let hourTicksHtml = '';
         let verticalGridHtml = '';
-        const stepHours = state.settings.zoomPercent >= 160 ? 2 : (state.settings.zoomPercent >= 80 ? 3 : 6);
+        let stepHours = 24;
+        if (pxPerHour >= 42) stepHours = 2;
+        else if (pxPerHour >= 18) stepHours = 3;
+        else if (pxPerHour >= 8.5) stepHours = 6;
+        else if (pxPerHour >= 3.2) stepHours = 12;
 
-        for (let d = 0; d < state.rangeDays; d++) {
+        for (let d = 0; d < totalDays; d++) {
           const dayDate = addDays(state.viewStartDate, d);
-          const dayLeft = d * 24 * pxPerHour;
-          const dayWidth = 24 * pxPerHour;
+          const dayLeft = d * dayWidth;
           const wd = dayDate.getDay();
           const isToday = dayDate.toDateString() === now.toDateString();
           const wdColor = wd === 0 ? 'text-red-600' : (wd === 6 ? 'text-blue-600' : 'text-slate-700');
           const bgCls = isToday ? 'bg-blue-50/90' : (wd === 0 || wd === 6 ? 'bg-slate-50' : 'bg-white');
 
+          let dayLabelText = `${formatMD(dayDate)} (${WEEKDAYS[wd]})`;
+          let dayFontCls = 'text-[11px]';
+          if (dayWidth < 54) {
+            dayLabelText = formatMD(dayDate);
+            dayFontCls = 'text-[10px] tracking-tight';
+          } else if (dayWidth < 80) {
+            dayLabelText = `${formatMD(dayDate)}(${WEEKDAYS[wd]})`;
+            dayFontCls = 'text-[10px] tracking-tight';
+          }
+          const showTodayBadge = isToday && dayWidth >= 98;
+
           dayHeadersHtml += `
-            <div class="absolute top-0 bottom-0 border-l ${bgCls} px-1.5 flex items-center gap-1 overflow-hidden" style="left:${dayLeft}px; width:${dayWidth}px; border-left-color:${gridColors.day};">
-              <span class="text-[11px] font-bold ${isToday ? 'text-blue-700' : wdColor} whitespace-nowrap">${formatMD(dayDate)} (${WEEKDAYS[wd]})</span>
-              ${isToday ? '<span class="px-1 py-0 rounded bg-blue-600 text-white text-[9px] font-bold leading-tight">今日</span>' : ''}
+            <div class="absolute top-0 bottom-0 border-l ${bgCls} px-1 flex items-center gap-1 overflow-hidden" style="left:${dayLeft}px; width:${dayWidth}px; border-left-color:${gridColors.day};">
+              <span class="${dayFontCls} font-bold ${isToday ? 'text-blue-700' : wdColor} whitespace-nowrap">${dayLabelText}</span>
+              ${showTodayBadge ? '<span class="px-1 py-0 rounded bg-blue-600 text-white text-[9px] font-bold leading-tight">今日</span>' : ''}
             </div>
           `;
 
           for (let h = 0; h < 24; h++) {
-            const left = (d * 24 + h) * pxPerHour;
+            const left = dayLeft + h * pxPerHour;
             if (h === 0) {
               verticalGridHtml += `<div class="absolute top-0 bottom-0 pointer-events-none" style="left:${left}px; border-left:1.5px solid ${gridColors.day};"></div>`;
-            } else if (h % 6 === 0) {
+            } else if (h === 12 && pxPerHour >= 2.2) {
+              verticalGridHtml += `<div class="absolute top-0 bottom-0 pointer-events-none" style="left:${left}px; border-left:1px solid ${gridColors.sixHour};"></div>`;
+            } else if (h % 6 === 0 && pxPerHour >= 5.5) {
               verticalGridHtml += `<div class="absolute top-0 bottom-0 pointer-events-none" style="left:${left}px; border-left:1px solid ${gridColors.sixHour};"></div>`;
             } else if (pxPerHour >= 14) {
               verticalGridHtml += `<div class="absolute top-0 bottom-0 pointer-events-none" style="left:${left}px; border-left:1px solid ${gridColors.hour};"></div>`;
             }
 
-            if (h % stepHours === 0) {
-              hourTicksHtml += `<span class="absolute top-0 bottom-0 flex items-center pl-1 text-[10px] font-mono text-slate-500 whitespace-nowrap" style="left:${left}px;">${pad2(h)}:00</span>`;
+            if (stepHours < 24 && h % stepHours === 0) {
+              const tickLabel = pxPerHour < 4.5 ? `${h}:00` : `${pad2(h)}:00`;
+              hourTicksHtml += `<span class="absolute top-0 bottom-0 flex items-center pl-1 text-[9.5px] sm:text-[10px] font-mono text-slate-500 whitespace-nowrap" style="left:${left}px;">${tickLabel}</span>`;
+            } else if (stepHours === 24 && h === 0 && dayWidth >= 44) {
+              hourTicksHtml += `<span class="absolute top-0 bottom-0 flex items-center pl-1 text-[9.5px] font-mono text-slate-400 whitespace-nowrap" style="left:${left}px;">0:00</span>`;
             }
           }
         }
@@ -3308,25 +3819,50 @@
 
         // 各機器行生成
         let rowsHtml = '';
-        if (state.machines.length === 0) {
+        if (visibleMachines.length === 0) {
+          const catLabel = isHplcTab ? 'HPLC' : 'Shaker';
           rowsHtml = `
             <div class="p-8 text-center text-sm text-slate-500">
-              ${state.isLoading ? '共有データを読み込み中...' : '表示する機器がありません。「機器管理」から機器を追加してください。'}
+              ${state.isLoading ? '共有データを読み込み中...' : `表示する ${catLabel} 機器がありません。「機器管理」から追加してください。`}
             </div>
           `;
         } else {
-          rowsHtml = state.machines.map(m => {
+          rowsHtml = visibleMachines.map(m => {
+            const isHplc = getMachineCategory(m) === 'hplc';
             const b = getMachineBorder(m.id);
             const rowBorderStyle = `border-top:${b.width}px ${b.style} ${b.color}; border-bottom:${b.width}px ${b.style} ${b.color};`;
             const leftBorderStyle = `border-left:${Math.max(2, b.width)}px ${b.style} ${b.color};`;
 
             // 機器帯の太さに応じて左列のレイアウトを調整
+            const isUltraThinRow = rowHeight < 52;
             const isThinRow = rowHeight < 60;
             const isTallRow = rowHeight >= 130;
             const thumbSize = isThinRow ? 'w-7 h-7' : (isTallRow ? 'w-12 h-12' : 'w-9 h-9');
             const thumbIcon = isThinRow ? 'w-4 h-4 text-slate-400' : (isTallRow ? 'w-6 h-6 text-slate-400' : 'w-5 h-5 text-slate-400');
             const nameSizeCls = isTallRow ? 'text-xs sm:text-sm' : 'text-[11px] sm:text-xs';
             const memoClampCls = isTallRow ? 'line-clamp-2' : 'truncate';
+
+            const machineTooltip = [
+              m.name,
+              isHplc ? `溶媒の種類: ${m.solvent || '未設定'}` : '',
+              isHplc ? `測定対象: ${m.target || '未設定'}` : '',
+              m.memo ? `メモ: ${m.memo}` : ''
+            ].filter(Boolean).join('\n');
+
+            let leftMetaHtml = '';
+            if (isHplc) {
+              if (isUltraThinRow) {
+                leftMetaHtml = `<div class="text-[9.5px] text-teal-800 truncate leading-tight" title="${escapeHtml(machineTooltip)}">${escapeHtml([m.solvent, m.target].filter(Boolean).join(' / ') || '溶媒・対象未設定')}</div>`;
+              } else {
+                leftMetaHtml = `
+                  <div class="text-[9.5px] sm:text-[10px] text-teal-800 font-medium truncate leading-tight mt-0.5" title="溶媒の種類: ${escapeHtml(m.solvent || '未設定')}">溶媒: ${escapeHtml(m.solvent || '未設定')}</div>
+                  <div class="text-[9.5px] sm:text-[10px] text-indigo-800 truncate leading-tight" title="測定対象: ${escapeHtml(m.target || '未設定')}">対象: ${escapeHtml(m.target || '未設定')}</div>
+                  ${isTallRow && m.memo ? `<div class="text-[10px] text-slate-500 truncate leading-tight mt-0.5 hidden sm:block" title="${escapeHtml(m.memo)}">${escapeHtml(m.memo)}</div>` : ''}
+                `;
+              }
+            } else if (!isThinRow && m.memo) {
+              leftMetaHtml = `<div class="text-[10px] text-slate-500 ${memoClampCls} leading-tight mt-0.5 hidden sm:block" title="${escapeHtml(m.memo)}">${escapeHtml(m.memo)}</div>`;
+            }
 
             // 当該機器の予約ブロック描画
             const resList = state.reservations
@@ -3341,7 +3877,7 @@
               const clampedStart = Math.max(rs, viewStartMs);
               const clampedEnd = Math.min(re, viewEndMs);
               const leftPx = ((clampedStart - viewStartMs) / (viewEndMs - viewStartMs)) * totalWidth;
-              const widthPx = Math.max(12, ((clampedEnd - clampedStart) / (viewEndMs - viewStartMs)) * totalWidth);
+              const widthPx = Math.max(8, ((clampedEnd - clampedStart) / (viewEndMs - viewStartMs)) * totalWidth);
 
               const col = getReservationStyleColors(r, nowMs);
               const isSelected = activeQuickResId === r.id;
@@ -3351,8 +3887,10 @@
 
               const tooltip = [
                 `${m.name}`,
+                isHplc && m.solvent ? `溶媒: ${m.solvent}` : '',
+                isHplc && m.target ? `測定対象: ${m.target}` : '',
                 `使用者: ${r.userName}${canEdit ? '（あなたの予約）' : '（ロック中・編集不可）'}`,
-                r.condition ? `条件: ${r.condition}` : '',
+                r.condition ? `${isHplc ? '測定条件' : '条件'}: ${r.condition}` : '',
                 r.note ? `備考: ${r.note}` : '',
                 `時間: ${formatMDHM(new Date(rs))} 〜 ${formatMDHM(new Date(re))} (${formatDurationJa(re - rs)})`
               ].filter(Boolean).join('\n');
@@ -3361,24 +3899,20 @@
               const availH = rowHeight - 10;
               let innerHtml = '';
               if (availH < 44) {
-                // 極細：1行横並び
                 const oneLine = [r.userName, r.condition, r.note].filter(Boolean).join(' · ');
                 innerHtml = `<div class="text-[11px] font-bold truncate leading-tight">${escapeHtml(oneLine)}</div>`;
               } else if (availH < 52) {
-                // 細い：2行（備考がある場合は条件行の末尾に小文字で表示）
                 innerHtml = `
                   <div class="text-[11px] font-bold truncate leading-tight">${escapeHtml(r.userName)}</div>
                   <div class="text-[10px] opacity-95 truncate leading-tight">${escapeHtml(r.condition || formatMDHM(new Date(rs)) + '〜')}${r.note ? ` <span class="opacity-85">・${escapeHtml(r.note)}</span>` : ''}</div>
                 `;
               } else if (availH >= 110) {
-                // 均等拡大・特大：読みやすくゆとりのある3行表示
                 innerHtml = `
                   <div class="text-xs sm:text-sm font-bold truncate leading-snug">${escapeHtml(r.userName)}</div>
                   ${r.condition ? `<div class="text-[11px] sm:text-xs font-medium opacity-95 truncate leading-snug">${escapeHtml(r.condition)}</div>` : ''}
                   ${r.note ? `<div class="text-[11px] opacity-90 truncate leading-snug mt-0.5">${escapeHtml(r.note)}</div>` : ''}
                 `;
               } else {
-                // 標準(66px)〜太い：3行（備考を小さい文字で専用行表示）
                 innerHtml = `
                   <div class="text-[11px] font-bold truncate leading-tight">${escapeHtml(r.userName)}</div>
                   ${r.condition ? `<div class="text-[10px] font-medium opacity-95 truncate leading-tight">${escapeHtml(r.condition)}</div>` : ''}
@@ -3388,13 +3922,14 @@
 
               const leftRadius = isClippedLeft ? 'rounded-l-none' : 'rounded-l-md';
               const rightRadius = isClippedRight ? 'rounded-r-none' : 'rounded-r-md';
-              const lockBadgeHtml = !canEdit
+              const lockBadgeHtml = !canEdit && widthPx >= 28
                 ? `<span class="absolute top-1 right-1 text-[10px] leading-none opacity-80 pointer-events-none" aria-label="ロック中">🔒</span>`
                 : '';
+              const padCls = widthPx < 24 ? 'px-0.5' : 'px-2';
 
               return `
                 <div
-                  class="res-block ${isSelected ? 'is-selected' : ''} ${canEdit ? 'cursor-grab' : 'is-locked'} ${leftRadius} ${rightRadius} absolute top-[5px] bottom-[5px] px-2 flex flex-col justify-center overflow-hidden border"
+                  class="res-block ${isSelected ? 'is-selected' : ''} ${canEdit ? 'cursor-grab' : 'is-locked'} ${leftRadius} ${rightRadius} absolute top-[5px] bottom-[5px] ${padCls} flex flex-col justify-center overflow-hidden border"
                   data-res-id="${escapeHtml(r.id)}"
                   data-machine-id="${escapeHtml(m.id)}"
                   tabindex="0"
@@ -3402,21 +3937,21 @@
                   title="${escapeHtml(tooltip)}"
                   style="left:${leftPx}px; width:${widthPx}px; background-color:${col.bg}; border-color:${col.border}; color:${col.text};"
                 >
-                  ${canEdit && !isClippedLeft ? '<div class="res-resize-handle left" data-resize="left" title="ドラッグして開始時刻を変更"></div>' : ''}
+                  ${canEdit && !isClippedLeft && widthPx >= 18 ? '<div class="res-resize-handle left" data-resize="left" title="ドラッグして開始時刻を変更"></div>' : ''}
                   ${lockBadgeHtml}
-                  <div class="pointer-events-none min-w-0 px-0.5 ${!canEdit ? 'pr-4' : ''}">${innerHtml}</div>
-                  ${canEdit && !isClippedRight ? '<div class="res-resize-handle right" data-resize="right" title="ドラッグして終了時刻を変更"></div>' : ''}
+                  <div class="pointer-events-none min-w-0 px-0.5 ${!canEdit && widthPx >= 28 ? 'pr-4' : ''}">${innerHtml}</div>
+                  ${canEdit && !isClippedRight && widthPx >= 18 ? '<div class="res-resize-handle right" data-resize="right" title="ドラッグして終了時刻を変更"></div>' : ''}
                 </div>
               `;
             }).join('');
 
             return `
               <div class="timeline-row flex bg-white" data-row-machine-id="${escapeHtml(m.id)}" style="${rowBorderStyle} height:${rowHeight}px;">
-                <div class="tl-left-col sticky left-0 z-20 bg-white border-r border-slate-200 px-2.5 flex items-center gap-2.5 shrink-0 overflow-hidden" style="${leftBorderStyle}">
-                  ${renderMachineThumbHtml(m.photoDataUrl, thumbSize, thumbIcon)}
+                <div class="tl-left-col sticky left-0 z-20 bg-white border-r border-slate-200 px-2 sm:px-2.5 flex items-center gap-2 shrink-0 overflow-hidden" style="${leftBorderStyle}" title="${escapeHtml(machineTooltip)}">
+                  ${renderMachineThumbHtml(m.photoDataUrl, thumbSize + ' hidden sm:flex', thumbIcon, isHplc ? 'hplc' : 'shaker')}
                   <div class="min-w-0 flex-1">
-                    <div class="${nameSizeCls} font-bold text-slate-900 truncate leading-tight" title="${escapeHtml(m.name)}">${escapeHtml(m.name)}</div>
-                    ${!isThinRow && m.memo ? `<div class="text-[10px] text-slate-500 ${memoClampCls} leading-tight mt-0.5 hidden sm:block" title="${escapeHtml(m.memo)}">${escapeHtml(m.memo)}</div>` : ''}
+                    <div class="${nameSizeCls} font-bold text-slate-900 truncate leading-tight">${escapeHtml(m.name)}</div>
+                    ${leftMetaHtml}
                   </div>
                 </div>
                 <div class="timeline-track relative shrink-0" data-track-machine-id="${escapeHtml(m.id)}" style="width:${totalWidth}px; height:100%;">
@@ -3430,13 +3965,12 @@
         }
 
         // 機器が0台または読込中は中央揃え、機器がある場合は下部余白に連続グリッドを表示
-        const rowsContainerClass = state.machines.length === 0
+        const rowsContainerClass = visibleMachines.length === 0
           ? 'flex flex-col flex-1 justify-center bg-white'
           : 'shrink-0 flex flex-col gap-[3px] py-[2px] bg-slate-100/70';
 
         // 機器行の下に余白が出たとき、時間グリッド線と現在時刻線を下端まで引き伸ばす
-        // （.timeline-row / .timeline-track を付けずドラッグ移動や誤クリックの対象外にする）
-        const fillerRowHtml = state.machines.length > 0
+        const fillerRowHtml = visibleMachines.length > 0
           ? `
             <div class="timeline-filler-row flex bg-white overflow-hidden min-h-0" style="flex: 1 0 0px;" aria-hidden="true">
               <div class="tl-left-col sticky left-0 z-20 bg-slate-50/70 border-r border-slate-200 shrink-0"></div>
@@ -3448,12 +3982,14 @@
           `
           : '';
 
+        const leftHeaderTitle = isHplcTab ? 'HPLC（溶媒・測定対象）' : 'Shaker機器';
+
         canvas.innerHTML = `
           <div class="timeline-inner-shell">
             <!-- 日付・時間軸ヘッダー -->
             <div class="shrink-0 flex border-b border-slate-300 bg-white sticky top-0 z-20">
-              <div class="tl-left-col sticky left-0 z-30 bg-slate-50 border-r border-slate-200 px-2.5 flex items-center shrink-0">
-                <span class="text-[11px] font-bold text-slate-600">機器</span>
+              <div class="tl-left-col sticky left-0 z-30 bg-slate-50 border-r border-slate-200 px-2 sm:px-2.5 flex items-center shrink-0">
+                <span class="text-[10px] sm:text-[11px] font-bold text-slate-600 truncate">${escapeHtml(leftHeaderTitle)}</span>
               </div>
               <div class="relative shrink-0" style="width:${totalWidth}px;">
                 <div class="relative h-6 border-b border-slate-200">${dayHeadersHtml}</div>
@@ -3472,6 +4008,7 @@
         `;
 
         bindTimelineInteractions(canvas);
+        updateVisibleRangeLabel();
       }
 
       // タイムライン上のドラッグ・クリック・スライド作成イベント登録
@@ -3938,21 +4475,43 @@
         }
       }
 
+      function getNowPreferredOffsetPx(dayWidth) {
+        const trackW = getTrackViewportWidthPx();
+        const z = clampZoomPercent(state.settings.zoomPercent);
+        // 0%時は左側に約0.5日分だけ残し、右側にまるごと14日間（2週間先）が見える位置へ配置
+        const zeroOffset = Math.round(dayWidth * 0.5);
+        const stdOffset = Math.min(Math.round(trackW * 0.16), 160);
+        if (z <= 100) {
+          const t = z / 100;
+          return Math.round(zeroOffset * (1 - t) + stdOffset * t);
+        }
+        return stdOffset;
+      }
+
       function scrollToNow(smooth = true) {
         const scroller = document.getElementById('timelineScrollContainer');
         if (!scroller) return;
-        const { totalWidth, viewStartMs, viewEndMs } = lastTimelineMetrics;
+        const { totalWidth, viewStartMs, viewEndMs, dayWidth } = lastTimelineMetrics;
         const nowMs = Date.now();
         if (totalWidth <= 0) return;
 
-        if (nowMs < viewStartMs || nowMs > viewEndMs) {
-          state.viewStartDate = addDays(startOfDay(new Date()), -1);
+        const safeMarginMs = 10 * MS_DAY;
+        if (nowMs < viewStartMs + safeMarginMs || nowMs > viewEndMs - 16 * MS_DAY) {
+          isAdjustingInfiniteScroll = true;
+          state.viewStartDate = addDays(startOfDay(new Date()), -14);
           renderTimeline();
+          isAdjustingInfiniteScroll = false;
         }
         const m = lastTimelineMetrics;
         const nowLeft = ((Date.now() - m.viewStartMs) / (m.viewEndMs - m.viewStartMs)) * m.totalWidth;
-        const targetScroll = Math.max(0, nowLeft - scroller.clientWidth * 0.25);
+        const offsetPx = getNowPreferredOffsetPx(m.dayWidth || dayWidth || 576);
+        const targetScroll = Math.max(0, Math.round(nowLeft - offsetPx));
+        isAdjustingInfiniteScroll = true;
         scroller.scrollTo({ left: targetScroll, behavior: smooth ? 'smooth' : 'auto' });
+        requestAnimationFrame(() => {
+          isAdjustingInfiniteScroll = false;
+          updateVisibleRangeLabel();
+        });
       }
 
       // ==========================================
@@ -3999,6 +4558,10 @@
           return;
         }
         const machine = state.machines.find(m => m.id === res.machineId);
+        const isHplc = getMachineCategory(machine) === 'hplc';
+        const hplcMetaLine = (isHplc && machine && (machine.solvent || machine.target))
+          ? `<div class="text-[10px] text-teal-700 truncate">溶媒: ${escapeHtml(machine.solvent || '未設定')} ／ 対象: ${escapeHtml(machine.target || '未設定')}</div>`
+          : '';
         const start = new Date(res.startISO);
         const end = new Date(res.endISO);
         const curColor = normalizeHex(res.color);
@@ -4015,6 +4578,7 @@
                 </div>
                 <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(res.condition || '条件未入力')}</div>
                 <div class="text-[10px] text-slate-500 truncate">${escapeHtml(machine ? machine.name : '')}</div>
+                ${hplcMetaLine}
                 <div class="text-[11px] font-mono text-slate-700 mt-0.5">${formatMDHM(start)} 〜 ${formatMDHM(end)} <span class="text-slate-500">(${formatDurationJa(end - start)})</span></div>
               </div>
               <button id="btnCloseQuickPop" type="button" class="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-700 cursor-pointer shrink-0" aria-label="閉じる">
@@ -4041,6 +4605,7 @@
             <div class="min-w-0">
               <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(res.userName)}${res.condition ? ` · ${escapeHtml(res.condition)}` : ''}</div>
               <div class="text-[10px] text-slate-500 truncate">${escapeHtml(machine ? machine.name : '')}</div>
+              ${hplcMetaLine}
               <div class="text-[11px] font-mono text-slate-700 mt-0.5">${formatMDHM(start)} 〜 ${formatMDHM(end)} <span class="text-slate-500">(${formatDurationJa(end - start)})</span></div>
             </div>
             <button id="btnCloseQuickPop" type="button" class="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-700 cursor-pointer shrink-0" aria-label="閉じる">
@@ -4210,6 +4775,9 @@
         state.copiedReservation = {
           machineId: res.machineId,
           condition: res.condition || '',
+          measureTimeValue: res.measureTimeValue,
+          measureTimeUnit: res.measureTimeUnit,
+          sampleCount: res.sampleCount,
           note: res.note || '',
           color: res.color || '',
           durationMs
@@ -4237,8 +4805,9 @@
       }
 
       async function createClonedReservation(source, preferredStartMs, label) {
-        if (state.machines.length === 0) {
-          showToast('機器が登録されていません');
+        const visibleMachines = getMachinesByCategory();
+        if (visibleMachines.length === 0) {
+          showToast('このタブに機器が登録されていません');
           return;
         }
         const myName = (state.registeredName || state.lastUser || '').trim();
@@ -4247,21 +4816,28 @@
           openUserProfileModal();
           return;
         }
-        const targetMachineId = state.machines.some(m => m.id === source.machineId)
+        const targetMachineId = visibleMachines.some(m => m.id === source.machineId)
           ? source.machineId
-          : state.machines[0].id;
+          : visibleMachines[0].id;
         const slot = findNextAvailableSlot(targetMachineId, preferredStartMs, source.durationMs);
         if (!slot) {
           showToast('空き枠が見つかりませんでした');
           return;
         }
 
+        const targetMachineObj = state.machines.find(m => m.id === targetMachineId);
+        const isTargetHplc = getMachineCategory(targetMachineObj) === 'hplc';
         const newRes = {
           id: generateId('res'),
           ownerId: getCurrentUserId(),
           machineId: targetMachineId,
           userName: myName,
           condition: source.condition || '',
+          ...(isTargetHplc && source.measureTimeValue !== undefined ? {
+            measureTimeValue: source.measureTimeValue,
+            measureTimeUnit: source.measureTimeUnit || '分',
+            sampleCount: source.sampleCount ?? ''
+          } : {}),
           note: source.note || '',
           color: source.color || normalizeHex(state.registeredColor) || '',
           startISO: new Date(slot.startMs).toISOString(),
@@ -4312,6 +4888,9 @@
           {
             machineId: res.machineId,
             condition: res.condition || '',
+            measureTimeValue: res.measureTimeValue,
+            measureTimeUnit: res.measureTimeUnit,
+            sampleCount: res.sampleCount,
             note: res.note || '',
             color: res.color || '',
             durationMs
@@ -4355,10 +4934,11 @@
 
         let targetMachineId = prevRes.machineId;
         if (machineStep !== 0) {
-          const mIdx = state.machines.findIndex(m => m.id === prevRes.machineId);
+          const visibleMachines = getMachinesByCategory();
+          const mIdx = visibleMachines.findIndex(m => m.id === prevRes.machineId);
           const nextIdx = mIdx + machineStep;
-          if (nextIdx < 0 || nextIdx >= state.machines.length) return;
-          targetMachineId = state.machines[nextIdx].id;
+          if (mIdx === -1 || nextIdx < 0 || nextIdx >= visibleMachines.length) return;
+          targetMachineId = visibleMachines[nextIdx].id;
         }
 
         const newStartMs = new Date(prevRes.startISO).getTime() + deltaMs;
@@ -4533,16 +5113,41 @@
       }
 
       // ==========================================
-      // 予約モーダル
+      // 予約モーダル（Shaker: 温度・回転数 / HPLC: 計測時間・サンプル数）
       // ==========================================
-      function populateMachineSelect(selectedId) {
+      function populateMachineSelect(selectedId, category = state.resModalCategory) {
         const sel = document.getElementById('resMachine');
-        sel.innerHTML = state.machines.map(m =>
+        const list = getMachinesByCategory(category);
+        sel.innerHTML = list.map(m =>
           `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`
         ).join('');
-        if (selectedId && state.machines.some(m => m.id === selectedId)) {
+        if (selectedId && list.some(m => m.id === selectedId)) {
           sel.value = selectedId;
+        } else if (list.length > 0) {
+          sel.value = list[0].id;
         }
+        updateResHplcMachineSpecBox();
+      }
+
+      function updateResHplcMachineSpecBox() {
+        const specBox = document.getElementById('resHplcMachineSpecBox');
+        if (!specBox) return;
+        const machineId = document.getElementById('resMachine').value;
+        const m = state.machines.find(item => item.id === machineId);
+        if (!m || getMachineCategory(m) !== 'hplc') {
+          specBox.classList.add('hidden');
+          return;
+        }
+        document.getElementById('resHplcSpecSolvent').textContent = m.solvent || '未設定';
+        document.getElementById('resHplcSpecTarget').textContent = m.target || '未設定';
+        const memoEl = document.getElementById('resHplcSpecMemo');
+        if (m.memo) {
+          memoEl.textContent = `メモ: ${m.memo}`;
+          memoEl.classList.remove('hidden');
+        } else {
+          memoEl.classList.add('hidden');
+        }
+        specBox.classList.remove('hidden');
       }
 
       function setConditionSpeedUnit(unit) {
@@ -4561,7 +5166,23 @@
         syncConditionStringFromControls();
       }
 
-      function parseConditionString(str) {
+      function setMeasureTimeUnit(unit) {
+        const normalized = unit === '時間' ? '時間' : '分';
+        state.measureTimeUnit = normalized;
+        const suffix = document.getElementById('resMeasureUnitSuffix');
+        if (suffix) suffix.textContent = normalized;
+        document.querySelectorAll('.measure-unit-btn').forEach(btn => {
+          const u = btn.getAttribute('data-measure-unit');
+          if (u === normalized) {
+            btn.className = 'measure-unit-btn px-2 py-0.5 rounded text-[10px] font-bold bg-teal-600 text-white transition cursor-pointer';
+          } else {
+            btn.className = 'measure-unit-btn px-2 py-0.5 rounded text-[10px] font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer';
+          }
+        });
+        syncConditionStringFromControls();
+      }
+
+      function parseShakerConditionString(str) {
         const raw = String(str || '').trim();
         if (!raw) return { temp: '', speed: '', unit: state.conditionSpeedUnit || 'rpm', extra: '' };
         let temp = '';
@@ -4588,17 +5209,105 @@
         return { temp, speed, unit, extra: extras.join(' / ') };
       }
 
+      function parseHplcConditionString(str, resObj = null) {
+        if (resObj && (resObj.measureTimeValue !== undefined || resObj.sampleCount !== undefined)) {
+          const raw = String(str || '').trim();
+          const extras = [];
+          if (raw) {
+            raw.split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean).forEach(part => {
+              if (/^(?:計測\s*)?(\d+(?:\.\d+)?)\s*(分|時間|min|h|hr)$/i.test(part)) return;
+              if (/^(\d+(?:\.\d+)?)\s*(?:サンプル|本|検体|個)$/i.test(part)) return;
+              extras.push(part);
+            });
+          }
+          return {
+            measureTime: resObj.measureTimeValue != null ? String(resObj.measureTimeValue) : '',
+            unit: resObj.measureTimeUnit === '時間' ? '時間' : '分',
+            samples: resObj.sampleCount != null ? String(resObj.sampleCount) : '',
+            extra: extras.join(' / ')
+          };
+        }
+
+        const raw = String(str || '').trim();
+        if (!raw) return { measureTime: '', unit: state.measureTimeUnit || '分', samples: '', extra: '' };
+        let measureTime = '';
+        let unit = state.measureTimeUnit || '分';
+        let samples = '';
+        const extras = [];
+
+        const parts = raw.split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean);
+        parts.forEach(part => {
+          const mMatch = part.match(/^(?:計測\s*)?(\d+(?:\.\d+)?)\s*(分|時間|min|h|hr)$/i);
+          if (mMatch && measureTime === '') {
+            measureTime = mMatch[1];
+            const uRaw = mMatch[2].toLowerCase();
+            unit = (uRaw === '時間' || uRaw === 'h' || uRaw === 'hr') ? '時間' : '分';
+            return;
+          }
+          const cMatch = part.match(/^(\d+(?:\.\d+)?)\s*(?:サンプル|本|検体|個)$/i);
+          if (cMatch && samples === '') {
+            samples = cMatch[1];
+            return;
+          }
+          extras.push(part);
+        });
+
+        return { measureTime, unit, samples, extra: extras.join(' / ') };
+      }
+
+      function updateHplcDurationCalcBar() {
+        const bar = document.getElementById('hplcDurationCalcBar');
+        const txt = document.getElementById('hplcDurationCalcText');
+        if (!bar || !txt) return;
+        if (state.resModalCategory !== 'hplc') {
+          bar.classList.add('hidden');
+          return;
+        }
+        const mVal = Number(document.getElementById('resMeasureTimeInput').value);
+        const sVal = Number(document.getElementById('resSampleCountInput').value);
+        if (!Number.isFinite(mVal) || mVal <= 0) {
+          bar.classList.add('hidden');
+          return;
+        }
+        const perSampleMs = state.measureTimeUnit === '時間' ? mVal * MS_HOUR : mVal * 60 * 1000;
+        const count = (Number.isFinite(sVal) && sVal > 0) ? sVal : 1;
+        const totalMs = Math.max(MS_30MIN, Math.ceil((perSampleMs * count) / (5 * 60 * 1000)) * (5 * 60 * 1000));
+        if (Number.isFinite(sVal) && sVal > 0) {
+          txt.textContent = `${mVal}${state.measureTimeUnit} × ${sVal}サンプル ＝ 計 ${formatDurationJa(perSampleMs * count)}`;
+        } else {
+          txt.textContent = `計測時間: ${formatDurationJa(perSampleMs)}`;
+        }
+        bar.setAttribute('data-calc-ms', String(totalMs));
+        bar.classList.remove('hidden');
+      }
+
       function syncConditionStringFromControls() {
-        const tempRaw = (document.getElementById('resTempInput').value || '').trim();
-        const speedRaw = (document.getElementById('resSpeedInput').value || '').trim();
         const extraRaw = (document.getElementById('resConditionExtra').value || '').trim();
         const parts = [];
-        if (tempRaw !== '' && !Number.isNaN(Number(tempRaw))) {
-          parts.push(`${tempRaw}℃`);
+
+        if (state.resModalCategory === 'hplc') {
+          const mTimeRaw = (document.getElementById('resMeasureTimeInput').value || '').trim();
+          const sCountRaw = (document.getElementById('resSampleCountInput').value || '').trim();
+          if (mTimeRaw !== '' && !Number.isNaN(Number(mTimeRaw))) {
+            parts.push(`計測 ${mTimeRaw}${state.measureTimeUnit}`);
+          }
+          if (sCountRaw !== '' && !Number.isNaN(Number(sCountRaw))) {
+            parts.push(`${sCountRaw}サンプル`);
+          }
+          updateHplcDurationCalcBar();
+        } else {
+          const tempRaw = (document.getElementById('resTempInput').value || '').trim();
+          const speedRaw = (document.getElementById('resSpeedInput').value || '').trim();
+          if (tempRaw !== '' && !Number.isNaN(Number(tempRaw))) {
+            parts.push(`${tempRaw}℃`);
+          }
+          if (speedRaw !== '' && !Number.isNaN(Number(speedRaw))) {
+            parts.push(`${speedRaw} ${state.conditionSpeedUnit}`);
+          }
+          const calcBar = document.getElementById('hplcDurationCalcBar');
+          if (calcBar) calcBar.classList.add('hidden');
         }
-        if (speedRaw !== '' && !Number.isNaN(Number(speedRaw))) {
-          parts.push(`${speedRaw} ${state.conditionSpeedUnit}`);
-        }
+
         if (extraRaw) {
           parts.push(extraRaw);
         }
@@ -4620,12 +5329,20 @@
         }
       }
 
-      function applyConditionStringToControls(condStr) {
-        const parsed = parseConditionString(condStr);
-        document.getElementById('resTempInput').value = parsed.temp;
-        document.getElementById('resSpeedInput').value = parsed.speed;
-        document.getElementById('resConditionExtra').value = parsed.extra;
-        setConditionSpeedUnit(parsed.unit);
+      function applyConditionStringToControls(condStr, resObj = null) {
+        if (state.resModalCategory === 'hplc') {
+          const parsed = parseHplcConditionString(condStr, resObj);
+          document.getElementById('resMeasureTimeInput').value = parsed.measureTime;
+          document.getElementById('resSampleCountInput').value = parsed.samples;
+          document.getElementById('resConditionExtra').value = parsed.extra;
+          setMeasureTimeUnit(parsed.unit);
+        } else {
+          const parsed = parseShakerConditionString(condStr);
+          document.getElementById('resTempInput').value = parsed.temp;
+          document.getElementById('resSpeedInput').value = parsed.speed;
+          document.getElementById('resConditionExtra').value = parsed.extra;
+          setConditionSpeedUnit(parsed.unit);
+        }
       }
 
       function stepNumericInput(inputEl, delta, minVal = null, defaultBase = 0) {
@@ -4674,38 +5391,68 @@
 
       function renderConditionPresets() {
         const wrap = document.getElementById('conditionPresets');
-        wrap.innerHTML = CONDITION_PRESETS.map(p =>
-          `<button type="button" data-cond-preset="${escapeHtml(p)}" class="px-2 py-1 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-[11px] font-medium text-slate-700 transition cursor-pointer">${escapeHtml(p)}</button>`
+        const presets = state.resModalCategory === 'hplc' ? HPLC_CONDITION_PRESETS : CONDITION_PRESETS;
+        const hoverCls = state.resModalCategory === 'hplc'
+          ? 'hover:bg-teal-100 hover:text-teal-900'
+          : 'hover:bg-blue-100 hover:text-blue-800';
+        wrap.innerHTML = presets.map(p =>
+          `<button type="button" data-cond-preset="${escapeHtml(p)}" class="px-2 py-1 rounded-full bg-slate-100 ${hoverCls} text-[11px] font-medium text-slate-700 transition cursor-pointer">${escapeHtml(p)}</button>`
         ).join('');
         wrap.querySelectorAll('[data-cond-preset]').forEach(btn => {
           btn.addEventListener('click', () => {
-            applyConditionStringToControls(btn.getAttribute('data-cond-preset'));
+            applyConditionStringToControls(btn.getAttribute('data-cond-preset'), null);
           });
         });
       }
 
-      function openReservationModal({ reservation = null, machineId = null, start = null, end = null } = {}) {
-        if (state.machines.length === 0) {
-          showToast('先に「機器管理」から機器を登録してください');
-          openMachineModal();
-          return;
-        }
+      function updateReservationModalCategoryUI(category) {
+        const isHplc = category === 'hplc';
+        state.resModalCategory = isHplc ? 'hplc' : 'shaker';
+        document.getElementById('shakerConditionFields').classList.toggle('hidden', isHplc);
+        document.getElementById('hplcConditionFields').classList.toggle('hidden', !isHplc);
+        document.getElementById('resConditionSectionLabel').textContent = isHplc
+          ? '測定条件（計測時間・サンプル数）'
+          : '実験条件（温度・回転数）';
+        document.getElementById('resNote').placeholder = isHplc
+          ? '例：流速1.0mL/min、UV 254nm、終了後カラム洗浄あり'
+          : '例：500mL×2、翌日朝回収、遮光カバー使用';
+      }
 
+      function openReservationModal({ reservation = null, machineId = null, start = null, end = null } = {}) {
         const isEdit = !!reservation;
         if (isEdit && !canModifyReservation(reservation)) {
           showToast('他のユーザーの予約は移動・編集できません');
           return;
         }
-        document.getElementById('resModalTitle').textContent = isEdit ? '予約の編集・キャンセル' : '新規予約';
+
+        let targetCategory = state.activeCategory;
+        const refMachineId = isEdit ? reservation.machineId : machineId;
+        if (refMachineId) {
+          const refMachine = state.machines.find(m => m.id === refMachineId);
+          if (refMachine) targetCategory = getMachineCategory(refMachine);
+        }
+
+        const catMachines = getMachinesByCategory(targetCategory);
+        if (catMachines.length === 0) {
+          showToast(`先に「機器管理」から ${targetCategory === 'hplc' ? 'HPLC' : 'Shaker'} 機器を登録してください`);
+          openMachineModal();
+          return;
+        }
+
+        updateReservationModalCategoryUI(targetCategory);
+        const catTitle = targetCategory === 'hplc' ? 'HPLC' : 'Shaker';
+        document.getElementById('resModalTitle').textContent = isEdit
+          ? `${catTitle} 予約の編集・キャンセル`
+          : `${catTitle} 新規予約`;
         document.getElementById('btnSubmitRes').textContent = isEdit ? '変更を保存' : '予約を登録';
         document.getElementById('resId').value = isEdit ? reservation.id : '';
 
-        populateMachineSelect(isEdit ? reservation.machineId : (machineId || state.machines[0].id));
+        populateMachineSelect(isEdit ? reservation.machineId : (machineId || catMachines[0].id), targetCategory);
         renderConditionPresets();
 
         if (isEdit) {
           document.getElementById('resUserName').value = reservation.userName || '';
-          applyConditionStringToControls(reservation.condition || '');
+          applyConditionStringToControls(reservation.condition || '', reservation);
           document.getElementById('resNote').value = reservation.note || '';
           document.getElementById('resStartDateTime').value = formatDateTimeLocal(new Date(reservation.startISO));
           document.getElementById('resEndDateTime').value = formatDateTimeLocal(new Date(reservation.endISO));
@@ -4717,7 +5464,11 @@
           const defStart = start || ceilTo30Min(new Date());
           const defEnd = end || new Date(defStart.getTime() + 2 * MS_HOUR);
           document.getElementById('resUserName').value = state.registeredName || state.lastUser || '';
-          applyConditionStringToControls('');
+          document.getElementById('resTempInput').value = '';
+          document.getElementById('resSpeedInput').value = '';
+          document.getElementById('resMeasureTimeInput').value = '';
+          document.getElementById('resSampleCountInput').value = '';
+          applyConditionStringToControls('', null);
           document.getElementById('resNote').value = '';
           document.getElementById('resStartDateTime').value = formatDateTimeLocal(defStart);
           document.getElementById('resEndDateTime').value = formatDateTimeLocal(defEnd);
@@ -4779,11 +5530,46 @@
       }
 
       // ==========================================
-      // 機器管理モーダル（写真自動リサイズ・軽量化）
+      // 機器管理モーダル（Shaker / HPLC・溶媒/測定対象・写真自動リサイズ）
       // ==========================================
-      function openMachineModal() {
-        resetMachineForm();
+      function setMachineModalCategory(cat, resetForm = true) {
+        const next = cat === 'hplc' ? 'hplc' : 'shaker';
+        state.machineModalCategory = next;
+        document.getElementById('machineCategoryInput').value = next;
+
+        document.querySelectorAll('.machine-modal-cat-btn[data-machine-modal-cat]').forEach(btn => {
+          const c = btn.getAttribute('data-machine-modal-cat');
+          if (c === next) {
+            const activeCls = c === 'hplc' ? 'bg-teal-600 text-white shadow-sm' : 'bg-blue-600 text-white shadow-sm';
+            btn.className = `machine-modal-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${activeCls}`;
+          } else {
+            btn.className = 'machine-modal-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition cursor-pointer';
+          }
+        });
+
+        const isHplc = next === 'hplc';
+        document.getElementById('hplcMachineFields').classList.toggle('hidden', !isHplc);
+        document.getElementById('machineSolventInput').required = isHplc;
+        document.getElementById('machineTargetInput').required = isHplc;
+        document.getElementById('machineNameInput').placeholder = isHplc
+          ? '例：HPLC D（島津 Prominence）'
+          : '例：シェイカー D（恒温振盪培養器）';
+        document.getElementById('machineMemoLabel').textContent = isHplc
+          ? 'メモ（設置場所・使用カラム・検出器など）'
+          : 'メモ（設置場所・対応フラスコ・温度範囲など）';
+        document.getElementById('machineMemoInput').placeholder = isHplc
+          ? '例：分析室201 / ODS C18カラム / UV・RID検出器'
+          : '例：培養室B / 100mL〜2Lフラスコ / 10〜50℃';
+        document.getElementById('machineManageListTitle').textContent = isHplc
+          ? '登録済みの HPLC 機器'
+          : '登録済みの Shaker 機器';
+
+        if (resetForm) resetMachineForm();
         renderMachineManageList();
+      }
+
+      function openMachineModal() {
+        setMachineModalCategory(state.activeCategory, true);
         document.getElementById('machineModal').classList.remove('hidden');
       }
 
@@ -4798,18 +5584,24 @@
           wrap.innerHTML = `<img src="${escapeHtml(state.tempPhotoDataUrl)}" alt="機器プレビュー" class="w-full h-full object-cover">`;
           clearBtn.classList.remove('hidden');
         } else {
-          wrap.innerHTML = `<div class="flex flex-col items-center gap-1 text-slate-400">${renderShakerSvg('w-8 h-8')}<span class="text-[10px]">写真未設定</span></div>`;
+          const iconSvg = state.machineModalCategory === 'hplc' ? renderHplcSvg('w-8 h-8') : renderShakerSvg('w-8 h-8');
+          wrap.innerHTML = `<div class="flex flex-col items-center gap-1 text-slate-400">${iconSvg}<span class="text-[10px]">写真未設定</span></div>`;
           clearBtn.classList.add('hidden');
         }
       }
 
       function resetMachineForm() {
+        const isHplc = state.machineModalCategory === 'hplc';
         document.getElementById('editMachineId').value = '';
         document.getElementById('machineNameInput').value = '';
+        document.getElementById('machineSolventInput').value = '';
+        document.getElementById('machineTargetInput').value = '';
         document.getElementById('machineMemoInput').value = '';
         document.getElementById('machinePhotoInput').value = '';
-        document.getElementById('machineFormTitle').textContent = '新しい機器を追加';
-        document.getElementById('btnSubmitMachine').textContent = '機器を追加';
+        document.getElementById('machineFormTitle').textContent = isHplc
+          ? '新しい HPLC 機器を追加'
+          : '新しい Shaker 機器を追加';
+        document.getElementById('btnSubmitMachine').textContent = isHplc ? 'HPLCを追加' : '機器を追加';
         document.getElementById('btnResetMachineForm').classList.add('hidden');
         state.tempPhotoDataUrl = '';
         updatePhotoPreview();
@@ -4848,19 +5640,28 @@
 
       function renderMachineManageList() {
         const listEl = document.getElementById('machineManageList');
-        if (state.machines.length === 0) {
-          listEl.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center border border-dashed border-slate-200 rounded-lg">まだ機器が登録されていません</div>`;
+        const filtered = getMachinesByCategory(state.machineModalCategory);
+        const isHplc = state.machineModalCategory === 'hplc';
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center border border-dashed border-slate-200 rounded-lg">まだ ${isHplc ? 'HPLC' : 'Shaker'} 機器が登録されていません</div>`;
           return;
         }
 
-        listEl.innerHTML = state.machines.map(m => {
+        listEl.innerHTML = filtered.map(m => {
           const count = state.reservations.filter(r => r.machineId === m.id).length;
+          const hplcBadges = isHplc
+            ? `<div class="flex flex-wrap items-center gap-1 mt-1">
+                <span class="px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-900 text-[10px] font-medium">溶媒: ${escapeHtml(m.solvent || '未設定')}</span>
+                <span class="px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-900 text-[10px] font-medium">対象: ${escapeHtml(m.target || '未設定')}</span>
+              </div>`
+            : '';
           return `
             <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-white">
-              ${renderMachineThumbHtml(m.photoDataUrl, 'w-12 h-12', 'w-6 h-6 text-slate-400')}
+              ${renderMachineThumbHtml(m.photoDataUrl, 'w-12 h-12', 'w-6 h-6 text-slate-400', isHplc ? 'hplc' : 'shaker')}
               <div class="flex-1 min-w-0">
                 <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(m.name)}</div>
-                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(m.memo || 'メモなし')}</div>
+                ${hplcBadges}
+                <div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(m.memo || 'メモなし')}</div>
                 <div class="text-[10px] text-slate-400 mt-0.5">予約件数: ${count}件</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0 ml-auto">
@@ -4880,8 +5681,11 @@
             const id = btn.getAttribute('data-edit-machine');
             const m = state.machines.find(item => item.id === id);
             if (!m) return;
+            setMachineModalCategory(getMachineCategory(m), false);
             document.getElementById('editMachineId').value = m.id;
             document.getElementById('machineNameInput').value = m.name || '';
+            document.getElementById('machineSolventInput').value = m.solvent || '';
+            document.getElementById('machineTargetInput').value = m.target || '';
             document.getElementById('machineMemoInput').value = m.memo || '';
             document.getElementById('machineFormTitle').textContent = `機器を編集：${m.name}`;
             document.getElementById('btnSubmitMachine').textContent = '変更を保存';
@@ -5107,6 +5911,10 @@
           };
 
           listEl.innerHTML = state.machines.map(m => {
+            const isHplc = getMachineCategory(m) === 'hplc';
+            const catPill = isHplc
+              ? '<span class="px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold shrink-0">HPLC</span>'
+              : '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold shrink-0">Shaker</span>';
             const b = getMachineBorder(m.id);
             const previewStyle = `border: ${b.width}px ${b.style} ${b.color};`;
             const presetDots = BORDER_COLOR_PRESETS.map(hex => `
@@ -5116,7 +5924,10 @@
             return `
               <div class="rounded-xl p-3 bg-white space-y-2.5" style="${previewStyle}">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.name)}</span>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    ${catPill}
+                    <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.name)}</span>
+                  </div>
                   <button type="button" data-apply-all="${escapeHtml(m.id)}" class="text-[11px] font-medium text-blue-600 hover:underline cursor-pointer">全機器に一括適用</button>
                 </div>
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -5210,7 +6021,12 @@
       // イベント登録
       // ==========================================
       function bindEvents() {
-        // ヘッダー
+        // ヘッダー・Shaker / HPLC カテゴリタブ切替
+        document.querySelectorAll('.category-tab-btn[data-category-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setActiveCategory(btn.getAttribute('data-category-tab'));
+          });
+        });
         document.getElementById('btnHeaderExitAdminMode').addEventListener('click', () => {
           if (state.adminMode) setAdminMode(false);
         });
@@ -5324,7 +6140,7 @@
           }
         });
         document.getElementById('btnResetDefaultRules').addEventListener('click', () => {
-          state.rulesDraft = [...DEFAULT_RULES];
+          state.rulesDraft = state.activeCategory === 'hplc' ? [...DEFAULT_HPLC_RULES] : [...DEFAULT_RULES];
           renderRulesEditList();
         });
         document.getElementById('rulesForm').addEventListener('submit', async (e) => {
@@ -5332,7 +6148,11 @@
           const pendingNew = (document.getElementById('newRuleInput').value || '').trim();
           const nextRules = state.rulesDraft.map(s => String(s || '').trim()).filter(Boolean);
           if (pendingNew) nextRules.push(pendingNew);
-          state.settings.rules = nextRules;
+          if (state.activeCategory === 'hplc') {
+            state.settings.hplcRules = nextRules;
+          } else {
+            state.settings.rules = nextRules;
+          }
           renderRules();
           closeRulesModal();
           await saveSharedSettingsNow();
@@ -5380,7 +6200,7 @@
           setAdminMode(true);
         });
 
-        // 実験条件コントロール（温度℃・回転数rpm/spm・±ボタン）
+        // 実験・測定条件コントロール（Shaker: 温度・回転数 ／ HPLC: 計測時間・サンプル数）
         document.getElementById('resTempInput').addEventListener('input', syncConditionStringFromControls);
         document.getElementById('resSpeedInput').addEventListener('input', syncConditionStringFromControls);
         document.querySelectorAll('.speed-unit-btn').forEach(btn => {
@@ -5400,8 +6220,54 @@
         bindHoldStepButton(document.getElementById('btnSpeedPlus'), () => {
           stepNumericInput(document.getElementById('resSpeedInput'), 10, 0, 150);
         });
+
+        document.getElementById('resMeasureTimeInput').addEventListener('input', syncConditionStringFromControls);
+        document.getElementById('resSampleCountInput').addEventListener('input', syncConditionStringFromControls);
+        document.querySelectorAll('.measure-unit-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setMeasureTimeUnit(btn.getAttribute('data-measure-unit'));
+          });
+        });
+        bindHoldStepButton(document.getElementById('btnMeasureTimeMinus'), () => {
+          const step = state.measureTimeUnit === '時間' ? -0.5 : -5;
+          const def = state.measureTimeUnit === '時間' ? 1 : 15;
+          stepNumericInput(document.getElementById('resMeasureTimeInput'), step, 0, def);
+        });
+        bindHoldStepButton(document.getElementById('btnMeasureTimePlus'), () => {
+          const step = state.measureTimeUnit === '時間' ? 0.5 : 5;
+          const def = state.measureTimeUnit === '時間' ? 1 : 15;
+          stepNumericInput(document.getElementById('resMeasureTimeInput'), step, 0, def);
+        });
+        bindHoldStepButton(document.getElementById('btnSampleCountMinus'), () => {
+          stepNumericInput(document.getElementById('resSampleCountInput'), -1, 0, 10);
+        });
+        bindHoldStepButton(document.getElementById('btnSampleCountPlus'), () => {
+          stepNumericInput(document.getElementById('resSampleCountInput'), 1, 0, 10);
+        });
+
+        const applyCalculatedHplcDuration = (extraMs = 0) => {
+          const bar = document.getElementById('hplcDurationCalcBar');
+          const calcMs = Number(bar && bar.getAttribute('data-calc-ms'));
+          if (!Number.isFinite(calcMs) || calcMs <= 0) return;
+          const start = parseDateTimeLocal(document.getElementById('resStartDateTime').value) || ceilTo30Min(new Date());
+          const totalMs = Math.max(MS_30MIN, calcMs + extraMs);
+          document.getElementById('resEndDateTime').value = formatDateTimeLocal(new Date(start.getTime() + totalMs));
+          validateReservationForm();
+          showToast(`終了日時に ${formatDurationJa(totalMs)} を反映しました`);
+        };
+        document.getElementById('btnApplyHplcTotalTime').addEventListener('click', () => {
+          applyCalculatedHplcDuration(0);
+        });
+        document.getElementById('btnApplyHplcTotalPlusWash').addEventListener('click', () => {
+          applyCalculatedHplcDuration(MS_30MIN);
+        });
+
         document.getElementById('btnClearCondition').addEventListener('click', () => {
-          applyConditionStringToControls('');
+          document.getElementById('resTempInput').value = '';
+          document.getElementById('resSpeedInput').value = '';
+          document.getElementById('resMeasureTimeInput').value = '';
+          document.getElementById('resSampleCountInput').value = '';
+          applyConditionStringToControls('', null);
         });
         document.getElementById('btnClearConditionExtra').addEventListener('click', () => {
           document.getElementById('resConditionExtra').value = '';
@@ -5453,33 +6319,64 @@
           flushPendingOps(false);
         });
 
-        // タイムライン日付ナビ・表示日数（7日/14日）
-        document.getElementById('btnPrevRange').addEventListener('click', () => {
-          state.viewStartDate = addDays(state.viewStartDate, -Math.max(1, Math.floor(state.rangeDays / 2)));
-          renderTimeline();
-        });
-        document.getElementById('btnNextRange').addEventListener('click', () => {
-          state.viewStartDate = addDays(state.viewStartDate, Math.max(1, Math.floor(state.rangeDays / 2)));
-          renderTimeline();
-        });
+        // タイムライン連続スクロール・日付ナビ（7日/14日固定なし・無限スクロール）
+        const scrollerForEvents = document.getElementById('timelineScrollContainer');
+        if (scrollerForEvents) {
+          scrollerForEvents.addEventListener('scroll', handleTimelineScroll, { passive: true });
+        }
+
+        const scrollTimelineByViewport = (direction) => {
+          const scroller = document.getElementById('timelineScrollContainer');
+          if (!scroller) return;
+          const stepPx = Math.max(180, Math.round(getTrackViewportWidthPx() * 0.65));
+          scroller.scrollBy({ left: direction * stepPx, behavior: 'smooth' });
+        };
+        document.getElementById('btnPrevRange').addEventListener('click', () => scrollTimelineByViewport(-1));
+        document.getElementById('btnNextRange').addEventListener('click', () => scrollTimelineByViewport(1));
         document.getElementById('btnScrollNow').addEventListener('click', () => scrollToNow(true));
 
-        document.querySelectorAll('.range-days-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const days = Number(btn.getAttribute('data-range-days'));
-            if (days === 7 || days === 14) {
-              state.rangeDays = days;
-              renderTimeline();
-            }
-          });
-        });
-
-        // タイムライン横軸ズーム（ユーザーごとの個人設定）
+        // タイムライン横軸ズーム（0%＝約2週間先まで一望 / 100%＝標準 / 200%＝拡大）
         const applyZoom = (val) => {
-          const clamped = Math.max(50, Math.min(300, Math.round(val / 10) * 10));
+          const clamped = clampZoomPercent(val);
+          const scroller = document.getElementById('timelineScrollContainer');
+          const m = lastTimelineMetrics;
+          let anchorMs = Date.now();
+          let anchorIsNow = true;
+
+          if (scroller && m.totalWidth > 0 && m.viewEndMs > m.viewStartMs) {
+            const trackW = getTrackViewportWidthPx();
+            const visLeftMs = m.viewStartMs + (scroller.scrollLeft / m.totalWidth) * (m.viewEndMs - m.viewStartMs);
+            const visRightMs = m.viewStartMs + ((scroller.scrollLeft + trackW) / m.totalWidth) * (m.viewEndMs - m.viewStartMs);
+            const nowMs = Date.now();
+            if (nowMs >= visLeftMs - 4 * MS_HOUR && nowMs <= visRightMs + 4 * MS_HOUR) {
+              anchorMs = nowMs;
+              anchorIsNow = true;
+            } else {
+              anchorMs = visLeftMs;
+              anchorIsNow = false;
+            }
+          }
+
           state.settings.zoomPercent = clamped;
           scheduleSaveUserPrefs(200);
+
+          isAdjustingInfiniteScroll = true;
+          // 描画ウィンドウ内にアンカー日時が余裕をもって収まるよう必要時のみ起点日を更新
+          const curStartMs = state.viewStartDate.getTime();
+          const curEndMs = curStartMs + (state.bufferDays || TIMELINE_BUFFER_DAYS) * MS_DAY;
+          if (anchorMs < curStartMs + 10 * MS_DAY || anchorMs > curEndMs - 18 * MS_DAY) {
+            state.viewStartDate = addDays(startOfDay(new Date(anchorMs)), -14);
+          }
           renderTimeline();
+
+          if (scroller) {
+            const nm = lastTimelineMetrics;
+            const anchorPx = ((anchorMs - nm.viewStartMs) / (nm.viewEndMs - nm.viewStartMs)) * nm.totalWidth;
+            const offsetPx = anchorIsNow ? getNowPreferredOffsetPx(nm.dayWidth) : 0;
+            scroller.scrollLeft = Math.max(0, Math.round(anchorPx - offsetPx));
+            updateVisibleRangeLabel();
+          }
+          isAdjustingInfiniteScroll = false;
         };
         document.getElementById('zoomSlider').addEventListener('input', (e) => {
           applyZoom(Number(e.target.value));
@@ -5632,7 +6529,10 @@
         });
 
         // 予約フォームのリアルタイム検証
-        document.getElementById('resMachine').addEventListener('change', validateReservationForm);
+        document.getElementById('resMachine').addEventListener('change', () => {
+          updateResHplcMachineSpecBox();
+          validateReservationForm();
+        });
         document.getElementById('resStartDateTime').addEventListener('input', validateReservationForm);
         document.getElementById('resEndDateTime').addEventListener('input', validateReservationForm);
 
@@ -5668,12 +6568,17 @@
           submitBtn.disabled = true;
 
           const existingRes = editId ? state.reservations.find(r => r.id === editId) : null;
+          const isHplcRes = state.resModalCategory === 'hplc';
+          const measureTimeValue = isHplcRes ? (document.getElementById('resMeasureTimeInput').value || '').trim() : '';
+          const measureTimeUnit = isHplcRes ? state.measureTimeUnit : '';
+          const sampleCount = isHplcRes ? (document.getElementById('resSampleCountInput').value || '').trim() : '';
           const targetRes = {
             id: editId || generateId('res'),
             ownerId: existingRes ? resolveOwnerIdForUpdate(existingRes) : getCurrentUserId(),
             machineId,
             userName,
             condition,
+            ...(isHplcRes ? { measureTimeValue, measureTimeUnit, sampleCount } : {}),
             note,
             color,
             startISO: start.toISOString(),
@@ -5768,6 +6673,11 @@
         });
 
         // 機器管理モーダル操作
+        document.querySelectorAll('.machine-modal-cat-btn[data-machine-modal-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setMachineModalCategory(btn.getAttribute('data-machine-modal-cat'), true);
+          });
+        });
         document.getElementById('btnCloseMachineModal').addEventListener('click', closeMachineModal);
         document.getElementById('machineModal').addEventListener('click', (e) => {
           if (e.target.id === 'machineModal') closeMachineModal();
@@ -5797,9 +6707,17 @@
         document.getElementById('machineForm').addEventListener('submit', async (e) => {
           e.preventDefault();
           const editId = document.getElementById('editMachineId').value || null;
+          const category = state.machineModalCategory === 'hplc' ? 'hplc' : 'shaker';
+          const isHplc = category === 'hplc';
           const name = document.getElementById('machineNameInput').value.trim();
+          const solvent = isHplc ? document.getElementById('machineSolventInput').value.trim() : '';
+          const target = isHplc ? document.getElementById('machineTargetInput').value.trim() : '';
           const memo = document.getElementById('machineMemoInput').value.trim();
           if (!name) return;
+          if (isHplc && (!solvent || !target)) {
+            showToast('HPLCは「溶媒の種類」と「測定対象」を入力してください');
+            return;
+          }
 
           const submitBtn = document.getElementById('btnSubmitMachine');
           submitBtn.disabled = true;
@@ -5809,7 +6727,9 @@
               const updated = {
                 ...(existing || {}),
                 id: editId,
+                category,
                 name,
+                ...(isHplc ? { solvent, target } : {}),
                 memo,
                 photoDataUrl: state.tempPhotoDataUrl || ''
               };
@@ -5820,8 +6740,10 @@
               showToast('機器情報を更新しました');
             } else {
               const newMachine = {
-                id: generateId('shaker'),
+                id: generateId(isHplc ? 'hplc' : 'shaker'),
+                category,
                 name,
+                ...(isHplc ? { solvent, target } : {}),
                 memo,
                 photoDataUrl: state.tempPhotoDataUrl || '',
                 order: state.machines.length,
@@ -5832,7 +6754,7 @@
               if (!state.machines.some(m => m.id === newMachine.id)) {
                 state.machines.push(newMachine);
               }
-              showToast('機器を追加しました');
+              showToast(`${isHplc ? 'HPLC' : 'Shaker'} 機器を追加しました`);
             }
             resetMachineForm();
             renderMachineManageList();
@@ -5999,14 +6921,13 @@
             return;
           }
 
-          // 矢印キー（選択中なら自分の予約移動、未選択ならタイムライン前後移動）
+          // 矢印キー（選択中なら自分の予約移動、未選択ならタイムライン前後スクロール）
           if (e.key === 'ArrowLeft') {
             e.preventDefault();
             if (activeQuickResId) {
               moveSelectedReservationByKey(-(e.shiftKey ? 3 * MS_HOUR : MS_30MIN), 0);
             } else {
-              state.viewStartDate = addDays(state.viewStartDate, -1);
-              renderTimeline();
+              scrollTimelineByViewport(-0.5);
             }
             return;
           }
@@ -6015,8 +6936,7 @@
             if (activeQuickResId) {
               moveSelectedReservationByKey(e.shiftKey ? 3 * MS_HOUR : MS_30MIN, 0);
             } else {
-              state.viewStartDate = addDays(state.viewStartDate, 1);
-              renderTimeline();
+              scrollTimelineByViewport(0.5);
             }
             return;
           }
@@ -6089,17 +7009,27 @@
         renderAll();
         initFirebaseAndSync();
 
-        // レイアウト確定後に均等高さを再計算し、領域リサイズにも追従する
-        requestAnimationFrame(() => renderTimeline());
+        // レイアウト確定後に均等高さ・0%時の2週間幅を再計算し、初期位置を「今」へスクロール
+        requestAnimationFrame(() => {
+          renderTimeline();
+          scrollToNow(false);
+        });
         const scrollerEl = document.getElementById('timelineScrollContainer');
         if (scrollerEl && typeof ResizeObserver === 'function') {
           lastScrollerHeight = scrollerEl.clientHeight;
+          lastScrollerWidth = scrollerEl.clientWidth;
           const ro = new ResizeObserver(() => {
             const h = scrollerEl.clientHeight;
-            if (Math.abs(h - lastScrollerHeight) >= 2) {
+            const w = scrollerEl.clientWidth;
+            const hChanged = Math.abs(h - lastScrollerHeight) >= 2;
+            const wChanged = Math.abs(w - lastScrollerWidth) >= 4;
+            if (hChanged || wChanged) {
               lastScrollerHeight = h;
-              if (state.settings.fitRows) {
+              lastScrollerWidth = w;
+              if ((hChanged && state.settings.fitRows) || (wChanged && state.settings.zoomPercent < 100)) {
                 renderTimeline();
+              } else if (wChanged) {
+                updateVisibleRangeLabel();
               }
             }
           });
